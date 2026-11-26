@@ -111,7 +111,17 @@ export type Lugar = Coordenada & {
   fecha: number; // Date.now()
 };
 
-//Colección: "paradas"
+// RF-28. Subcolección: "lugares/{lugarId}/valoraciones"
+// Id del documento = uid de quien valora: una valoración por persona por lugar.
+export type Valoracion = {
+  id: string; // = autorId
+  estrellas: number; // entero del 1 al 5
+  comentario: string; // opcional: puede ir vacío
+  autorId: string;
+  autorNombre: string;
+  fecha: number;
+};
+
 export type Parada = Coordenada & {
   id: string;
   nombre: string;
