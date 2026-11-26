@@ -103,10 +103,12 @@ export type Hospedaje = Coordenada & {
 export type Lugar = Coordenada & {
   id: string;
   nombre: string;
-  categoria: string;
+  categoria: string; // una de CATEGORIAS_LUGAR, ver src/lib/lugares.ts
   localidad: Localidad;
   descripcion: string;
   autorId: string;
+  autorNombre: string;
+  fecha: number; // Date.now()
 };
 
 //Colección: "paradas"
