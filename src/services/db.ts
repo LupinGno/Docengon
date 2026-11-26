@@ -4,6 +4,7 @@ import {
   collection,
   deleteDoc,
   doc,
+  getDoc,
   onSnapshot,
   query,
   setDoc,
@@ -36,6 +37,19 @@ export async function crear(nombre: string, datos: object): Promise<string> {
 /** Crea o reemplaza un documento con id propio */
 export function guardar(nombre: string, id: string, datos: object) {
   return setDoc(doc(db, nombre, id), datos as DocumentData);
+}
+
+/**
+ * Crea un documento con un id elegido por la app (ej. un reporte por persona por mensaje).
+ * Si el documento ya existe, Firestore lo trata como actualización y aplica la regla de update.
+ */
+export function crearConId(nombre: string, id: string, datos: object) {
+  return setDoc(doc(db, nombre, id), datos as DocumentData);
+}
+
+/** true si el documento existe. */
+export async function existe(nombre: string, id: string): Promise<boolean> {
+  return (await getDoc(doc(db, nombre, id))).exists();
 }
 
 export function actualizar(nombre: string, id: string, cambios: object) {
