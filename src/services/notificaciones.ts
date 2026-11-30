@@ -43,10 +43,16 @@ export function configurarPresentacion() {
 /** Crea el canal de Android (antes de pedir permiso, Android 13+) y pide permiso. true si se puede avisar. */
 export async function pedirPermiso(): Promise<boolean> {
   if (Platform.OS === 'android') {
-    await Notifications.setNotificationChannelAsync(CANAL, {
-      name: 'Mensajes del chat',
-      importance: AndroidImportance.HIGH,
-    });
+    try {
+      await Notifications.setNotificationChannelAsync(CANAL, {
+        name: 'Mensajes del chat',
+        importance: AndroidImportance.HIGH,
+      });
+    } catch (e) {
+      // Expo Go en Android puede rechazarlo (NullPointerException). Sin el canal, Android usa
+      // el canal por defecto: se sigue pidiendo el permiso en lugar de romper la promesa.
+      console.warn('[Notificaciones] No se pudo crear el canal de Android:', (e as Error).message);
+    }
   }
   if ((await Notifications.getPermissionsAsync()).granted) return true;
   return (await Notifications.requestPermissionsAsync()).granted;

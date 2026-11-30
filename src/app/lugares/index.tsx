@@ -15,7 +15,12 @@ function Filtro({ titulo, opciones, valor, onElegir }: { titulo: string; opcione
   return (
     <>
       <Text style={styles.etiqueta}>{titulo}</Text>
-      <ScrollView horizontal showsHorizontalScrollIndicator={false} style={styles.fila}>
+      <ScrollView
+        horizontal
+        showsHorizontalScrollIndicator={false}
+        style={styles.fila}
+        contentContainerStyle={styles.contenidoFila}
+      >
         {[TODAS, ...opciones].map((o) => (
           <Pressable key={o} onPress={() => onElegir(o)} style={[estilos.chip, valor === o && estilos.chipActivo]}>
             <Text style={valor === o ? estilos.textoChipActivo : estilos.textoChip}>{o}</Text>
@@ -74,5 +79,7 @@ export default function Lugares() {
 
 const styles = StyleSheet.create({
   etiqueta: { fontWeight: '600', color: colores.textoSuave, marginBottom: 4 },
-  fila: { flexGrow: 0, marginBottom: 8 },
+  // ScrollView trae flexShrink: 1; sin flexShrink: 0 la FlatList de abajo la encoge y corta los chips
+  fila: { flexGrow: 0, flexShrink: 0, marginBottom: 8 },
+  contenidoFila: { alignItems: 'center', paddingVertical: 2 },
 });
