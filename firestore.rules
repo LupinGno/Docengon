@@ -36,7 +36,7 @@ service cloud.firestore {
       allow update, delete: if esAutor() || esAdmin();
     }
 
-    // Para RF-34 (confirmar/desmentir alertas) Carlos agregará aquí:
+    // Para RF-34 (confirmar/desmentir alertas)
     // match /alertas/{alertaId}/votos/{uid} { ... }
   }
 }
