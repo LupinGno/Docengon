@@ -36,7 +36,23 @@ service cloud.firestore {
       allow update, delete: if esAutor() || esAdmin();
     }
 
-    // Para RF-34 (confirmar/desmentir alertas)
-    // match /alertas/{alertaId}/votos/{uid} { ... }
+    // Votos de alertas
+    // Un voto por docente; el autor no vota su alerta
+    match /alertas/{alertaId}/votos/{uid} {
+      function esSuVoto() {
+        return autenticado() && request.auth.uid == uid;
+      }
+      function noEsAutor() {
+        return get(/databases/$(database)/documents/alertas/$(alertaId)).data.autorId != request.auth.uid;
+      }
+      function votoValido() {
+        return request.resource.data.keys().hasOnly(['voto', 'fecha'])
+          && request.resource.data.voto in ['confirma', 'desmiente']
+          && request.resource.data.fecha is int;
+      }
+      allow read: if autenticado();
+      allow create, update: if esSuVoto() && noEsAutor() && votoValido();
+      allow delete: if esSuVoto() || esAdmin();
+    }
   }
 }
