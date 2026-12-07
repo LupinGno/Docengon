@@ -32,7 +32,7 @@ sección 3 confirman cada hallazgo en la consola y en el teléfono.
 | H1 | **Alta** | Cualquiera con sesión podía leer `usuarios`, que incluye el **correo** de cada docente | RNF-05 | S8 | **Corregido (A)** | Alexis |
 | H2 | **Alta** | Cualquiera con sesión puede leer `alertas.autorId` y `alertas/{id}/votos/{uid}`: se sabe quién reportó y quién votó. La alerta guarda además la **posición GPS del autor** | RN-04, RNF-06 | S9, S10 | Pendiente (E) | Carlos |
 | H3 | Media | Con la regla genérica, el autor puede cambiar `autorId` al editar, y no se validan los campos. En `mensajes` el texto no tenía límite | RNF-03, RNF-04 | S6 | `mensajes`: **corregido (B)** · resto: pendiente (C) | Alexis · Carlos |
-| H4 | Media | El bloqueo por 3 intentos vive solo en la app: al reabrirla se puede volver a intentar | RF-06, RN-06 | S4 | Pendiente (E) | Carlos |
+| H4 | Media | El bloqueo por 3 intentos vive solo en la app: al reabrirla se puede volver a intentar | RF-06, RN-06 | S4 | **Confirmado en el celular (6 dic)**. Pendiente (E) | Carlos |
 | H5 | Media | `signOut` no invalida el token de sesión: Firebase lo acepta hasta que expira (1 h) | RNF-02 | S3 | Documentar en el SRS | Equipo |
 | H6 | Media | Firebase Auth guarda las contraseñas con hash (scrypt), no con AES-256 como dice el SRS. `.gitignore` no ignora `.env` | RNF-01 | S1, S2 | SRS: documentar · `.gitignore`: pendiente (D) | Equipo · Carlos |
 | H7 | Media | Cualquiera con sesión puede leer los tokens push, y la API de Expo no pide autenticación: alguien podría mandar avisos falsos | RNF-05 | S8 | Aceptado para el piloto | Alexis |
@@ -135,16 +135,16 @@ llaves van en `.env`, pero hoy solo se ignora `.env*.local`.
 
 | Paso | Resultado esperado | Resultado |
 |---|---|---|
-| Cerrar sesión y usar el botón atrás | Regresa al login; no vuelve a pantallas protegidas | ⬜ |
-| Cerrar sesión, cerrar la app y reabrirla | Pide iniciar sesión | ⬜ |
+| Cerrar sesión y usar el botón atrás | Regresa al login; no vuelve a pantallas protegidas | ✅ 6 dic |
+| Cerrar sesión, cerrar la app y reabrirla | Pide iniciar sesión | ✅ 6 dic |
 | Revisar el comportamiento del token | El token sigue siendo válido hasta 1 h después de `signOut`. **Documentar** en el SRS; revocarlo requiere el Admin SDK | ⚠️ |
 
 ### S4 · Bloqueo de cuenta — RF-06, RN-06 · PS · Responsable: Carlos
 
 | Paso | Resultado esperado | Resultado |
 |---|---|---|
-| 3 intentos con contraseña incorrecta | "Cuenta bloqueada… Contacta a soporte" | ⬜ |
-| Cerrar la app por completo, reabrirla y entrar con la contraseña correcta | Sigue bloqueada | ⬜ (por el código se espera ❌, H4) |
+| 3 intentos con contraseña incorrecta | "Cuenta bloqueada… Contacta a soporte" | ✅ 6 dic |
+| Cerrar la app por completo, reabrirla y entrar con la contraseña correcta | Sigue bloqueada | ❌ 6 dic: se desbloquea y entra (H4) |
 
 ### S5 · Autorización por rol (Rules Playground) — RNF-03, RN-03, RN-08 · PS · Responsable: Alexis
 
@@ -162,12 +162,12 @@ una alerta**:
 
 | Carga | Resultado esperado | Resultado |
 |---|---|---|
-| `<script>alert(1)</script>` | Se ve como texto plano; no se ejecuta nada | ⬜ |
-| `<b>negritas</b> <img src=x onerror=alert(1)>` | Se ve como texto plano | ⬜ |
-| `{"$gt": ""}` y `'; DROP TABLE usuarios; --` | Se ve como texto plano; no hay consultas construidas con texto | ⬜ |
-| Emojis y acentos (`¡Qué buen café! ☕`) | Se ven bien | ⬜ |
-| Texto de más de 1000 caracteres en el chat | La caja de texto deja de aceptar letras al llegar a 1000 | ⬜ |
-| Solo espacios | No se publica | ⬜ |
+| `<script>alert(1)</script>` | Se ve como texto plano; no se ejecuta nada | ✅ 6 dic |
+| `<b>negritas</b> <img src=x onerror=alert(1)>` | Se ve como texto plano | ✅ 6 dic |
+| `{"$gt": ""}` y `'; DROP TABLE usuarios; --` | Se ve como texto plano; no hay consultas construidas con texto | ✅ 6 dic |
+| Emojis y acentos (`¡Qué buen café! ☕`) | Se ven bien | ✅ 6 dic |
+| Texto de más de 1000 caracteres en el chat | La caja de texto deja de aceptar letras al llegar a 1000 | ✅ 6 dic |
+| Solo espacios | No se publica | ✅ 6 dic |
 
 React Native muestra el texto con `<Text>`, que no interpreta HTML, y la app no arma consultas
 a partir del texto escrito. Se espera ✅ en todos.
@@ -176,9 +176,9 @@ a partir del texto escrito. Se espera ✅ en todos.
 
 | Paso | Resultado esperado | Resultado |
 |---|---|---|
-| Con la cuenta B, revisar el chat, los lugares, las valoraciones y la pantalla Más | No aparece el correo ni el teléfono de A | ⬜ |
-| Rules Playground: casos 13 y 14 (sección 4) | B no puede leer `usuarios/{uidA}` | ⬜ (corregido en A) |
-| Firebase Console: revisar qué guarda `avisos/{uid}` | Solo `salas` y `pushToken` (H7 aceptado) | ⬜ |
+| Con la cuenta B, revisar el chat, los lugares, las valoraciones y la pantalla Más | No aparece el correo ni el teléfono de A | ✅ 6 dic |
+| Rules Playground: casos 13 y 14 (sección 4) | B no puede leer `usuarios/{uidA}` | ✅ 6 dic |
+| Firebase Console: revisar qué guarda `avisos/{uid}` | Solo `salas` y `pushToken` (H7 aceptado) | ✅ 6 dic |
 | Revisar el contenido del aviso push | Título de la sala y "Autor: texto" (hasta 100 caracteres). Se envía a los servidores de Expo | ⚠️ documentado |
 
 ### S9 · Anonimato de alertas y votos — RN-04 · IN, PS · Responsable: Carlos
@@ -244,8 +244,8 @@ a partir del texto escrito. Se espera ✅ en todos.
 | 10 | UID_B | create | `/lugares/NUEVO` | `{"categoria": "Antro", "autorId": "UID_B", ...}` | Denegado | ⬜ |
 | 11 | UID_A | update | `/mensajes/ID_MENSAJE_A` | `{"autorId": "UID_B", ...}` | Denegado (corregido en B) | ⬜ |
 | 12 | sin sesión | get | `/mensajes/ID_MENSAJE_A` | — | Denegado | ⬜ |
-| 13 | UID_B | get | `/usuarios/UID_A` | — | Denegado (corregido en A) | ⬜ |
-| 14 | UID_A | get | `/usuarios/UID_A` | — | Permitido | ⬜ |
+| 13 | UID_B | get | `/usuarios/UID_A` | — | Denegado (corregido en A) | Denegado (6 dic, S8) |
+| 14 | UID_A | get | `/usuarios/UID_A` | — | Permitido | Permitido (6 dic, S8) |
 | 15 | UID_B | create | `/mensajes/NUEVO` | texto de 1001 caracteres | Denegado (B) | ⬜ |
 | 16 | UID_B | create | `/mensajes/NUEVO` | mensaje válido con un campo extra `{"rol": "admin"}` | Denegado (B) | ⬜ |
 | 17 | UID_B | create | `/mensajes/NUEVO` | mensaje válido con `autorId: "UID_A"` | Denegado | ⬜ |
@@ -271,7 +271,7 @@ Por cada resultado distinto del esperado, abrir un issue
 
 | Issue | Revisión y caso | Hallazgo | Responsable | Estado |
 |---|---|---|---|---|
-| | | | | |
+| Por abrir: `[T-28][S4][paso 2] El bloqueo no persiste al reabrir la app` | S4, paso 2 | H4 | Carlos | Por abrir (es el mismo que el paso 1.7 de T-27) |
 
 ## 7. Paso a la matriz
 

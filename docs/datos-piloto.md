@@ -104,14 +104,18 @@ Cada colección la carga su responsable. Aquí solo se **cuenta** lo que se ve e
 
 | Colección | Mínimo (SRS) | Cómo contarlo en la app | Responsable | Pantalla | Conteo | ✅/❌ |
 |---|---|---|---|---|---|---|
-| `lugares` | 5 o más (RF-26, A-8); meta del equipo: 3 o más por localidad | Más → Lugares destacados: "Todas" y luego cada localidad | Alexis | ✅ | Total: · Yuriria: · Uriangato: · Moroleón: | ⬜ |
-| `hospedajes` | 3 o más por localidad con contacto funcional (RF-35, A-8) | Más → Hospedaje, filtrando cada localidad; tocar un contacto | Carlos | 🚫 en construcción | | ⬜ |
+| `lugares` | 5 o más (RF-26, A-8); meta del equipo: 3 o más por localidad | Más → Lugares destacados: "Todas" y luego cada localidad | Alexis | ✅ | Total: 12 · Yuriria: 4 · Uriangato: 4 · Moroleón: 4 | ✅ |
+| `hospedajes` | 3 o más por localidad con contacto funcional (RF-35, A-8) | Más → Hospedaje, filtrando cada localidad; tocar un contacto | Carlos | ✅ | Sin contar aquí (el paso 6.1 de T-27 pasó el 6 dic) | ⬜ |
 | `servicios` | El 100 % de los establecimientos de prueba geolocalizados (RF-16, A-5) | Pestaña Servicios: cada tipo, y que todos muestren distancia | José | ✅ | | ⬜ |
-| `puntos` | Al menos 1 por categoría: interés, riesgo y referencia (RF-11, A-4) | Pestaña Mapa, activando cada filtro | José | ✅ | Interés: · Riesgo: · Referencia: | ⬜ |
+| `puntos` | Al menos 1 por categoría: interés, riesgo y referencia (RF-11, A-4) | Pestaña Mapa, activando cada filtro | José | ✅ | Interés: 2 (Yuriria y Moroleón) · Riesgo: 3 (1 alto en Uriangato; 2 medio en Yuriria y Moroleón; 0 bajo) · Referencia: 1 (Yuriria) | ✅ |
 | `alertas` | Cada zona de riesgo despliega su alerta (RF-31, A-4) | Pestaña Alertas y Mapa | Carlos | ✅ | | ⬜ |
-| `paradas` | Paradas geolocalizadas y al menos 1 zona sin cobertura con su alerta (RF-39, RF-40, A-9) | Más → Transporte | José | 🚫 en construcción | | ⬜ |
+| `paradas` | Paradas geolocalizadas y al menos 1 zona sin cobertura con su alerta (RF-39, RF-40, A-9) | Más → Transporte | José | ✅ | 2 paradas (Yuriria). Zona sin cobertura: evidencia `docs/evidencias/RF-40_sin_transporte.jpeg` | ✅ |
 
-**Fecha del conteo:** · **Teléfono:** · **Rama o commit:**
+**Fecha del conteo:** 6 de diciembre de 2026 · **Teléfono:** · **Rama o commit:** `main` · `9ffd522`
+
+Sin contar el 6 de diciembre: `hospedajes`, `servicios` y `alertas` (siguen en ⬜ hasta anotar su número).
+Los 12 lugares se cargaron aunque en el JSON siguen con `"verificado": false`, así que se usó
+`--todos`: falta verificarlos (tabla de la sección 1).
 
 Si un mínimo no se cumple, avisar a su responsable y anotarlo en la matriz (criterios A-4, A-5,
 A-8 y A-9 de [`matriz-pruebas.md`](matriz-pruebas.md)).
