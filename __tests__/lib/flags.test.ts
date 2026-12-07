@@ -1,5 +1,4 @@
-// Caja blanca: opcionesVisibles, V(G) = 2, con cobertura de condiciones múltiples = 3 casos.
-// Ver docs/pruebas-caja-blanca.md, sección 5.
+// Caja blanca
 import type { Flag } from '../../src/constants/flags';
 import { opcionesVisibles } from '../../src/lib/flags';
 

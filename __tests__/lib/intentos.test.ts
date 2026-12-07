@@ -1,4 +1,4 @@
-// Caja blanca: contador de intentos (RF-06). Ver docs/pruebas-caja-blanca.md, sección 2.
+// Caja blanca
 import {
   estadoInicial,
   intentosRestantes,

@@ -1,4 +1,4 @@
-// Caja blanca: cálculos de distancia (RF-17, RF-19). Ver docs/pruebas-caja-blanca.md, sección 4.
+// Caja blanca
 import {
   distanciaKm,
   filtrarPorDistancia,

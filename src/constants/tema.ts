@@ -10,14 +10,14 @@ export const colores = {
   error: '#C62828',
 };
 
-// RF-11: un color por categoría de punto
+// color por categoría de punto de interés, riesgo o referencia
 export const colorCategoria: Record<CategoriaPunto, string> = {
   interes: '#1565C0',
   riesgo: '#C62828',
   referencia: '#2E7D32',
 };
 
-// RF-32: un color por nivel de riesgo
+// color por nivel de riesgo: alto, medio o bajo
 export const colorNivel: Record<NivelRiesgo, string> = {
   alto: '#C62828',
   medio: '#EF6C00',

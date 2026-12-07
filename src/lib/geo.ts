@@ -1,11 +1,10 @@
-// Cálculos de distancia para "servicios cercanos" (RF-14, RF-17, RF-19).
-// Lógica pura: no depende de React ni de Firebase, por eso es fácil de probar.
+// Cálculos de distancia para "servicios cercanos" 
 import type { Coordenada } from '../types/modelos';
 
 const RADIO_TIERRA_KM = 6371;
 const aRadianes = (grados: number) => (grados * Math.PI) / 180;
 
-/** Distancia en km entre dos coordenadas (fórmula de Haversine). */
+/** Distancia en km entre dos coordenadas  */
 export function distanciaKm(a: Coordenada, b: Coordenada): number {
   const dLat = aRadianes(b.latitud - a.latitud);
   const dLon = aRadianes(b.longitud - a.longitud);

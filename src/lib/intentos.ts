@@ -1,6 +1,5 @@
-// RF-06: máximo 3 intentos de inicio de sesión.
-// Este contador vive en la app (por sesión). Para un bloqueo real del lado del
-// servidor se necesitaría una Cloud Function; documentarlo en el SRS si no se hace.
+// máximo 3 intentos de inicio de sesión.
+
 
 export const MAX_INTENTOS = 3;
 

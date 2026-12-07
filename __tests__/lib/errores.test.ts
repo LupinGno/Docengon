@@ -1,5 +1,4 @@
-// Caja blanca: mensajeDeError, V(G) = 3 → 3 caminos.
-// Ver docs/pruebas-caja-blanca.md, sección 3.
+// Caja blanca
 import { mensajeDeError } from '../../src/lib/errores';
 
 test('CB-ERR-1 código conocido', () => {

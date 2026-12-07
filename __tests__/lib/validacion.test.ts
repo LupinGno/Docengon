@@ -1,5 +1,4 @@
-// Caja blanca: validarRegistro, V(G) = 4 → 4 caminos independientes.
-// Ver docs/pruebas-caja-blanca.md, sección 1.
+// Caja blanca
 import { correoValido, validarRegistro } from '../../src/lib/validacion';
 
 describe('validarRegistro: caminos básicos', () => {

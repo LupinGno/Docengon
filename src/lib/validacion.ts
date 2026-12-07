@@ -1,4 +1,4 @@
-// Validación de formularios (SRS 3.1: campos obligatorios y mensajes comprensibles).
+// Validación de formularios 
 
 export function correoValido(correo: string): boolean {
   return /^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(correo.trim());

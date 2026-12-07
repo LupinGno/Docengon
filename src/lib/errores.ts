@@ -1,4 +1,4 @@
-// Traduce los códigos de error de Firebase a mensajes claros en español (RNF de usabilidad).
+// Traduce los códigos de error de Firebase a mensajes claros en español  
 
 const MENSAJES: Record<string, string> = {
   'auth/invalid-credential': 'Correo o contraseña incorrectos.',
