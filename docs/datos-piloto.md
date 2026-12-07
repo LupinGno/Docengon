@@ -28,8 +28,8 @@ es **contar en pantalla**: lo que cuenta es lo que se ve en la app, no lo que ha
 
 ### Lugares a verificar
 
-**Ninguno está verificado todavía.** OpenStreetMap puede tener negocios cerrados o pines
-corridos. Para cada lugar:
+**Los 12 están verificados** (6 de diciembre de 2026, Alexis): se comprobaron en la app y en el
+JSON tienen `"verificado": true`. Si se agrega o cambia un lugar, hay que verificarlo así:
 
 1. Abrir su elemento en OpenStreetMap, por ejemplo `https://www.openstreetmap.org/way/477372992`.
 2. Compararlo con Google Maps o, mejor, confirmarlo en persona.
@@ -40,18 +40,18 @@ corridos. Para cada lugar:
 
 | # | Id | Lugar | Categoría | Distancia al centro | Elemento OSM | Verificado |
 |---|---|---|---|---|---|---|
-| 1 | `piloto-yuriria-ex-convento` | Museo Ex Convento Agustino de San Pablo | Cultura | 0.38 km | relation/21200841 | ⬜ |
-| 2 | `piloto-yuriria-jardin-principal` | Jardín Principal de Yuriria | Parque o recreación | 0.31 km | way/477372992 | ⬜ |
-| 3 | `piloto-yuriria-malecon` | Malecón de la Laguna de Yuriria | Parque o recreación | 1.26 km | way/889438668 | ⬜ |
-| 4 | `piloto-yuriria-crater-la-joya` | Parque Ecológico Lago-Cráter La Joya | Parque o recreación | 2.74 km | way/1245280918 | ⬜ |
-| 5 | `piloto-uriangato-mercado` | Mercado Municipal de Uriangato | Compras | 1.03 km | way/363985010 | ⬜ |
-| 6 | `piloto-uriangato-jardin-principal` | Jardín Principal de Uriangato | Parque o recreación | 0.61 km | way/553389850 | ⬜ |
-| 7 | `piloto-uriangato-cafe-el-jardin` | Café El Jardín | Cafetería | 0.60 km | node/3684167523 | ⬜ |
-| 8 | `piloto-uriangato-casa-cultura` | Casa de la Cultura de Uriangato | Cultura | 1.09 km | way/424215603 | ⬜ |
-| 9 | `piloto-moroleon-plaza-principal` | Plaza Principal de Moroleón | Parque o recreación | 0.07 km | way/37574285 | ⬜ |
-| 10 | `piloto-moroleon-casa-cultura` | Casa de la Cultura de Moroleón | Cultura | 1.09 km | way/732374016 | ⬜ |
-| 11 | `piloto-moroleon-mercado` | Mercado Municipal de Moroleón | Compras | 0.70 km | node/443438734 | ⬜ |
-| 12 | `piloto-moroleon-palapa-zavalita` | Palapa de Zavalita | Comida | 1.62 km | way/954421354 | ⬜ |
+| 1 | `piloto-yuriria-ex-convento` | Museo Ex Convento Agustino de San Pablo | Cultura | 0.38 km | relation/21200841 | ✅ 6 dic |
+| 2 | `piloto-yuriria-jardin-principal` | Jardín Principal de Yuriria | Parque o recreación | 0.31 km | way/477372992 | ✅ 6 dic |
+| 3 | `piloto-yuriria-malecon` | Malecón de la Laguna de Yuriria | Parque o recreación | 1.26 km | way/889438668 | ✅ 6 dic |
+| 4 | `piloto-yuriria-crater-la-joya` | Parque Ecológico Lago-Cráter La Joya | Parque o recreación | 2.74 km | way/1245280918 | ✅ 6 dic |
+| 5 | `piloto-uriangato-mercado` | Mercado Municipal de Uriangato | Compras | 1.03 km | way/363985010 | ✅ 6 dic |
+| 6 | `piloto-uriangato-jardin-principal` | Jardín Principal de Uriangato | Parque o recreación | 0.61 km | way/553389850 | ✅ 6 dic |
+| 7 | `piloto-uriangato-cafe-el-jardin` | Café El Jardín | Cafetería | 0.60 km | node/3684167523 | ✅ 6 dic |
+| 8 | `piloto-uriangato-casa-cultura` | Casa de la Cultura de Uriangato | Cultura | 1.09 km | way/424215603 | ✅ 6 dic |
+| 9 | `piloto-moroleon-plaza-principal` | Plaza Principal de Moroleón | Parque o recreación | 0.07 km | way/37574285 | ✅ 6 dic |
+| 10 | `piloto-moroleon-casa-cultura` | Casa de la Cultura de Moroleón | Cultura | 1.09 km | way/732374016 | ✅ 6 dic |
+| 11 | `piloto-moroleon-mercado` | Mercado Municipal de Moroleón | Compras | 0.70 km | node/443438734 | ✅ 6 dic |
+| 12 | `piloto-moroleon-palapa-zavalita` | Palapa de Zavalita | Comida | 1.62 km | way/954421354 | ✅ 6 dic |
 
 La distancia es al centro de la localidad que usa la app (`CENTRO_LOCALIDAD` en
 `src/lib/alertas.ts`).
@@ -114,8 +114,8 @@ Cada colección la carga su responsable. Aquí solo se **cuenta** lo que se ve e
 **Fecha del conteo:** 6 de diciembre de 2026 · **Teléfono:** · **Rama o commit:** `main` · `9ffd522`
 
 Sin contar el 6 de diciembre: `hospedajes`, `servicios` y `alertas` (siguen en ⬜ hasta anotar su número).
-Los 12 lugares se cargaron aunque en el JSON siguen con `"verificado": false`, así que se usó
-`--todos`: falta verificarlos (tabla de la sección 1).
+Los 12 lugares están verificados (sección 1), así que `npm run cargar:lugares` ya los carga sin
+`--todos`.
 
 Si un mínimo no se cumple, avisar a su responsable y anotarlo en la matriz (criterios A-4, A-5,
 A-8 y A-9 de [`matriz-pruebas.md`](matriz-pruebas.md)).

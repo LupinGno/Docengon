@@ -13,7 +13,7 @@
       "latitud": 20.2139347,
       "longitud": -101.1314051,
       "fuente": "OpenStreetMap relation/21200841 (Nominatim)",
-      "verificado": false
+      "verificado": true
     },
     {
       "id": "piloto-yuriria-jardin-principal",
@@ -24,7 +24,7 @@
       "latitud": 20.2130073,
       "longitud": -101.1310462,
       "fuente": "OpenStreetMap way/477372992 (Nominatim)",
-      "verificado": false
+      "verificado": true
     },
     {
       "id": "piloto-yuriria-malecon",
@@ -35,7 +35,7 @@
       "latitud": 20.2215437,
       "longitud": -101.136749,
       "fuente": "OpenStreetMap way/889438668 (Nominatim, nombre en OSM: 'Malecón del Lago Yururia')",
-      "verificado": false
+      "verificado": true
     },
     {
       "id": "piloto-yuriria-crater-la-joya",
@@ -46,7 +46,7 @@
       "latitud": 20.1882571,
       "longitud": -101.1221992,
       "fuente": "OpenStreetMap way/1245280918 (Nominatim)",
-      "verificado": false
+      "verificado": true
     },
     {
       "id": "piloto-uriangato-mercado",
@@ -57,7 +57,7 @@
       "latitud": 20.1427244,
       "longitud": -101.1829257,
       "fuente": "OpenStreetMap way/363985010 (Overpass)",
-      "verificado": false
+      "verificado": true
     },
     {
       "id": "piloto-uriangato-jardin-principal",
@@ -68,7 +68,7 @@
       "latitud": 20.1416342,
       "longitud": -101.1788077,
       "fuente": "OpenStreetMap way/553389850 (Overpass)",
-      "verificado": false
+      "verificado": true
     },
     {
       "id": "piloto-uriangato-cafe-el-jardin",
@@ -79,7 +79,7 @@
       "latitud": 20.1412667,
       "longitud": -101.1786924,
       "fuente": "OpenStreetMap node/3684167523 (Overpass)",
-      "verificado": false
+      "verificado": true
     },
     {
       "id": "piloto-uriangato-casa-cultura",
@@ -90,7 +90,7 @@
       "latitud": 20.1493892,
       "longitud": -101.1805864,
       "fuente": "OpenStreetMap way/424215603 (Overpass, nombre en OSM: 'Casa de la Cultura')",
-      "verificado": false
+      "verificado": true
     },
     {
       "id": "piloto-moroleon-plaza-principal",
@@ -101,7 +101,7 @@
       "latitud": 20.1302134,
       "longitud": -101.1908479,
       "fuente": "OpenStreetMap way/37574285 (Overpass)",
-      "verificado": false
+      "verificado": true
     },
     {
       "id": "piloto-moroleon-casa-cultura",
@@ -112,7 +112,7 @@
       "latitud": 20.1204403,
       "longitud": -101.1879543,
       "fuente": "OpenStreetMap way/732374016 (Overpass)",
-      "verificado": false
+      "verificado": true
     },
     {
       "id": "piloto-moroleon-mercado",
@@ -123,7 +123,7 @@
       "latitud": 20.1237247,
       "longitud": -101.1892493,
       "fuente": "OpenStreetMap node/443438734 (Overpass; OSM tiene otro 'Mercado Municipal' en way/159593405)",
-      "verificado": false
+      "verificado": true
     },
     {
       "id": "piloto-moroleon-palapa-zavalita",
@@ -134,7 +134,7 @@
       "latitud": 20.1307319,
       "longitud": -101.2067622,
       "fuente": "OpenStreetMap way/954421354 (Overpass)",
-      "verificado": false
+      "verificado": true
     }
   ]
 }

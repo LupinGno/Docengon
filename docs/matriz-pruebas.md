@@ -23,7 +23,7 @@ método de verificación, el responsable y el resultado.
 > - Las excepciones aceptadas del criterio A-11 están en la sección 3 del mismo informe.
 >
 > **Corrida del 6 de diciembre de 2026:** resultados de T-27 (F1, F6, F9 y F10), de T-28 (S3,
-> S4, S7 y S8) y de los conteos de T-29. RF-06 y A-3 fallan por el bloqueo (H4, issue por abrir
+> S4, S7 y S8) y de los conteos de T-29. RF-06 y A-3 fallan por el bloqueo (H4, issue #18
 > para Carlos) y RF-03 queda fuera del MVP.
 >
 > **Pendiente:** completar con el Anexo B del plan de trabajo del equipo (los demás flujos
@@ -79,7 +79,7 @@ método de verificación, el responsable y el resultado.
 | ID | Prioridad | Pruebas CB | Prueba manual (criterio del SRS) | Método | Responsable | ✅/❌ | Piloto |
 |---|---|---|---|---|---|---|---|
 | RF-05 | Alta | CB-VAL-1 a 6 | Registrar una cuenta y verificar mediante auditoría que la contraseña está cifrada | PF, IN | Carlos | ✅ | ⬜ |
-| RF-06 | Alta | CB-INT-1 a 6, CB-LOG-1 a 9 | Iniciar sesión con credenciales válidas e inválidas; al tercer intento la cuenta se bloquea | PF, PS | Carlos | ❌ (H4: el bloqueo no persiste al reabrir) | ⬜ |
+| RF-06 | Alta | CB-INT-1 a 6, CB-LOG-1 a 9 | Iniciar sesión con credenciales válidas e inválidas; al tercer intento la cuenta se bloquea | PF, PS | Carlos | ❌ (H4, #18: el bloqueo no persiste al reabrir) | ⬜ |
 | RF-07 | Media | — | Solicitar el restablecimiento y completar el cambio de contraseña | PF | Carlos | ✅ | ⬜ |
 | RF-08 | Media | — | Cerrar sesión y comprobar que las funciones protegidas piden autenticación otra vez | PF, PS | Carlos | ✅ | ⬜ |
 | RF-09 | Media | — | Editar un dato y eliminar una cuenta de prueba confirmando la acción | PF | Carlos | ✅ | ⬜ |

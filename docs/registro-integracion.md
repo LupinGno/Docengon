@@ -71,7 +71,7 @@ pasos en Expo Go: 23 pasan, 1 falla (1.7, bloqueo) y 1 no aplica (9.5, idioma).
 | 1.4 | Iniciar sesión con la cuenta A y datos correctos | Entra al mapa | RF-06 | ✅ | ✅ | | |
 | 1.5 | Cerrar sesión e intentar entrar 2 veces con contraseña incorrecta | Mensaje con la causa y "Intentos restantes: 2", luego "1" | RF-06, RNF-14 | ✅ | ✅ | | |
 | 1.6 | Tercer intento con contraseña incorrecta | "Cuenta bloqueada tras 3 intentos. Contacta a soporte…" y el botón **Entrar** se deshabilita | RF-06 | ✅ | ✅ | | |
-| 1.7 | Cerrar la app por completo (quitarla de recientes), reabrirla e intentar entrar con la contraseña **correcta** | La cuenta **sigue bloqueada** (SRS: el desbloqueo es por soporte) | RF-06 | ✅ | ❌ | Por abrir (H4) | 6 dic: al reabrir la app se desbloquea y entra con la contraseña correcta. El contador vive solo en la pantalla (`useState` en `login.tsx`). Mismo hallazgo que H4 de T-28 |
+| 1.7 | Cerrar la app por completo (quitarla de recientes), reabrirla e intentar entrar con la contraseña **correcta** | La cuenta **sigue bloqueada** (SRS: el desbloqueo es por soporte) | RF-06 | ✅ | ❌ | #18 | 6 dic: al reabrir la app se desbloquea y entra con la contraseña correcta. El contador vive solo en la pantalla (`useState` en `login.tsx`). Mismo hallazgo que H4 de T-28 |
 | 1.8 | En el login, usar "¿Olvidaste tu contraseña?", recibir el correo y cambiar la contraseña | Llega el correo; con la contraseña nueva se entra y con la anterior no | RF-07 | ✅ | ✅ | | |
 | 1.9 | En Mi perfil, editar un dato de la cuenta; luego eliminar una cuenta de prueba confirmando la acción | El dato cambia y persiste; la cuenta eliminada ya no puede iniciar sesión | RF-09 | ✅ | ✅ | | |
 
@@ -129,11 +129,11 @@ admin, que solo el admin liste `reportes` y borre contenido ajeno) se hacen en *
 
 | Flujo | Pasos | ✅ | ❌ | 🚫 | Issues |
 |---|---|---|---|---|---|
-| F1 · Cuenta | 9 | 8 | 1 | 0 | 1 (por abrir) |
+| F1 · Cuenta | 9 | 8 | 1 | 0 | #18 |
 | F6 · Hospedaje | 7 | 7 | 0 | 0 | — |
 | F9 · Perfil | 6 | 5 | 0 | 0 | — (9.5 N/A) |
 | F10 · Administración | 3 | 3 | 0 | 0 | — |
-| **Total** | **25** | **23** | **1** | **0** | **1** (además 1 N/A) |
+| **Total** | **25** | **23** | **1** | **0** | **1** (#18; además 1 N/A) |
 
 ## Issues
 
@@ -145,7 +145,7 @@ Un issue por cada ❌, en GitHub, asignado a quien es responsable del módulo:
 
 | Issue | Flujo y paso | Requisito | Responsable | Estado |
 |---|---|---|---|---|
-| Por abrir: `[T-27][F1][RF-06] El bloqueo no persiste al reabrir la app` | F1 · 1.7 | RF-06 | Carlos | Por abrir (es el hallazgo H4 de T-28) |
+| #18 `[T-27][F1][RF-06] El bloqueo no persiste al reabrir la app` | F1 · 1.7 | RF-06 | Carlos | Abierto (es el hallazgo H4 de T-28) |
 
 ## Paso a la matriz
 
