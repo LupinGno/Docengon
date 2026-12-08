@@ -34,7 +34,8 @@ service cloud.firestore {
     // Colecciones con su propio bloque abajo. Se excluyen de la regla genérica porque
     // Firestore suma las reglas con OR: sin la exclusión, la genérica las dejaría pasar.
     function tieneBloquePropio(coleccion) {
-      return coleccion in ['reportes', 'lugares', 'mensajes', 'avisos'];
+      // usuarios también, para que nadie se dé rol de admin
+      return coleccion in ['usuarios', 'reportes', 'lugares', 'mensajes', 'avisos'];
     }
 
     // puntos, servicios, alertas, hospedajes, paradas
@@ -126,6 +127,14 @@ service cloud.firestore {
                     && request.resource.data.motivo in ['Spam', 'Ofensivo o acoso', 'Información falsa', 'Datos personales', 'Otro']
                     && request.resource.data.detalle.size() <= 300;
       allow update, delete: if esAdmin();
+    }
+
+    // Cualquier docente actualiza solo los horarios
+    // Lo demás solo el autor o un admin
+    match /paradas/{id} {
+      allow update: if autenticado()
+        && request.resource.data.diff(resource.data).affectedKeys()
+             .hasOnly(['horarios', 'duracionMin', 'actualizadoPor', 'actualizado']);
     }
 
     // Votos de alertas

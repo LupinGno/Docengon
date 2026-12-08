@@ -26,6 +26,21 @@ export type RegistroAvisos = {
   pushToken?: string; // token de Expo (Plan A); no existe en Expo Go
 };
 
+// Colección: "usuarios" (id = uid)
+export type Rol = 'docente' | 'admin';
+
+export type Perfil = {
+  id: string;
+  nombre: string;
+  correo: string;
+  rol: Rol;
+  institucion?: string;
+  preferencias?: Record<string, unknown>; // filtros del mapa
+};
+
+/** Quién es y qué rol tiene */
+export type Actor = { uid: string; rol: Rol };
+
 //  puntos en el mapa. Colección: "puntos"
 export type CategoriaPunto = 'interes' | 'riesgo' | 'referencia';
 
