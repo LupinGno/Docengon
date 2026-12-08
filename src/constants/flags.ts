@@ -1,7 +1,7 @@
 // Feature flags 
 
 export const FLAGS = {
-  lugares: __DEV__,
+  lugares: true, // T-13: RF-26 a RF-29 terminados
   hospedaje: __DEV__,
   transporte: __DEV__,
   perfil: __DEV__,
