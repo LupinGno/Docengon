@@ -41,6 +41,9 @@ export function escucharDoc<T>(nombre: string, id: string, alCambiar: (dato: T |
   );
 }
 
+/** Alias de escucharDoc */
+export const escucharUno = escucharDoc;
+
 /** Lee una sola vez los documentos que cumplen las restricciones (sin escuchar cambios). */
 export async function consultar<T>(nombre: string, ...restricciones: QueryConstraint[]): Promise<T[]> {
   const snap = await getDocs(query(collection(db, nombre), ...restricciones));

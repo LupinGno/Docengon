@@ -7,6 +7,13 @@ correcciones aplicadas y correcciones pendientes de acordar con Carlos.
 |---|---|
 | Responsables | Alexis y Carlos |
 | Rama revisada | `feat/t28-seguridad` (incluye `main` y las ramas T-04 a T-27) |
+| De dónde salen | SRS v1.0: 5.1 (RNF-01 a RNF-06), 6.2 (cuánto tiempo se guardan los datos) y 7 (RN-01 a RN-08) |
+| Tipos de prueba (SRS 10.1) | **IN** inspección (revisar sin correr la app) y **PS** prueba de seguridad |
+| Valor | Qué quiere decir |
+| ⚠️ | Cumple, pero tiene un límite que ya está anotado |
+| ⬜ | Todavía no se revisa |
+| ❌ | Salió mal; hay que corregirlo o abrir un issue |
+| ✅ | Salió bien |
 | Fuentes | SRS v1.0: 5.1 (RNF-01 a RNF-06), 6.2 (retención), 7 (RN-01 a RN-08) |
 | Métodos (SRS 10.1) | **IN** inspección · **PS** prueba de seguridad |
 
@@ -39,6 +46,7 @@ sección 3 confirman cada hallazgo en la consola y en el teléfono.
 | H8 | Baja | Al eliminar una cuenta, `autorNombre` conserva el nombre real (el SRS pide "Docente anónimo"). Las valoraciones de un lugar eliminado quedan huérfanas. El respaldo diario requiere el plan Blaze | SRS 6.2 | S11 | Pendiente (E) | Carlos · Alexis |
 | H9 | Baja | `reportes`: la regla `get` con `resource == null` deja saber si un reporte **no** existe | RNF-05 | S8 | Aceptado (T-07) | Alexis |
 | H10 | Info | La API key de Firebase es pública por diseño (`EXPO_PUBLIC_*` se incluye en la app); lo que protege los datos son las reglas | RNF-01 | S1 | Recomendación | Equipo |
+| H11 | **Alta** | La regla genérica `match /{coleccion}/{id}` también se aplicaba a `usuarios`. Como Firestore junta las reglas con OR, un docente podía crear su perfil con `{ rol: "admin", autorId: <su uid> }` y la genérica lo dejaba pasar aunque el bloque de `usuarios` lo negara | RF-43, RNF-03 | S5 | **Corregido (T-00)**: `usuarios` se agregó a `tieneBloquePropio` | José |
 
 ---
 
@@ -103,6 +111,10 @@ llaves van en `.env`, pero hoy solo se ignora `.env*.local`.
 **E · Issues para Carlos:**
 
 | Issue | Hallazgo | Propuesta |
+| Que no se sepa quién hizo una alerta ni quién votó | H2 | Guardar el autor en una colección que solo lea el admin (por ejemplo `autoresAlertas/{alertaId}`). Dejar leer solo tu propio voto y mostrar cuántos votos hay con un conteo (`getCountFromServer`) en lugar de listar los votos |
+| Ubicación de quien hace la alerta | H2 | Guardar la coordenada redondeada (por ejemplo a 3 decimales, unos 100 m) o el centro de la localidad, no la posición exacta del GPS |
+| Bloqueo desde el servidor | H4 | Necesita una Cloud Function (plan Blaze). Si no se hace, anotar el límite en el SRS. Es lo mismo que el paso 1.7 de T-27 |
+| Dejar anónimo al borrar la cuenta | H8 | Al borrar la cuenta (RF-09), cambiar `autorNombre` a "Docente anónimo" en mensajes, lugares y valoraciones de esa persona, y borrar su `avisos/{uid}` |
 |---|---|---|
 | Anonimato de alertas y votos | H2 | Guardar el autor en una colección que solo lea el admin (p. ej. `autoresAlertas/{alertaId}`). Permitir leer solo el voto propio y mostrar los conteos con una agregación (`getCountFromServer`) en lugar de listar los votos |
 | Ubicación del autor en la alerta | H2 | Guardar la coordenada redondeada (p. ej. 3 decimales, unos 100 m) o el centro de la localidad, no la posición exacta del GPS |
@@ -116,11 +128,27 @@ llaves van en `.env`, pero hoy solo se ignora `.env*.local`.
 ### S1 · Llaves y secretos en el repositorio — RNF-01 · IN · Responsable: Alexis
 
 | Paso | Resultado esperado | Resultado |
+| Borrar una cuenta de prueba (cuando exista RF-09) | Se borran sus datos personales y sus publicaciones quedan como "Docente anónimo" | ⬜ (H8) |
+| Borrar un lugar que tenga valoraciones | Las valoraciones ya no se ven (se quedan sueltas, H8 aceptado en T-13) | ⬜ |
+| Revisar la tabla de arriba | Ninguna colección guarda un historial de dónde ha estado el docente | ⬜ |
+| Usar Servicios y Mapa con el permiso de ubicación activado y revisar Firestore | No se guarda ningún documento con la posición del usuario | ⬜ |
+| Con la cuenta B, ver una alerta de A en la app | No sale quién la hizo | ⬜ |
+| Área de pruebas de reglas: B hace `get` de `/alertas/{id}` | El documento **no** debe decir quién la hizo | ⬜ (por el código creemos que no va a cumplir, H2) |
+| Área de pruebas de reglas: caso 20 (sección 4) | B no debe poder ver la lista de quién votó | ⬜ (por el código creemos que no va a cumplir, H2) |
+| Poner 3 veces la contraseña mal | Sale "Cuenta bloqueada… Contacta a soporte" | ⬜ |
+| Cerrar la app por completo, abrirla y entrar con la contraseña correcta | Sigue bloqueada | ⬜ (por el código creemos que no va a cumplir, H4) |
+| Texto | Qué debe pasar | Resultado |
+| Cerrar sesión y darle al botón de atrás | Regresa al login y no deja entrar a pantallas protegidas | ⬜ |
+| Cerrar sesión, cerrar la app y volver a abrirla | Pide iniciar sesión | ⬜ |
+| Revisar qué pasa con el token | El token sigue sirviendo hasta 1 hora después de `signOut`. **Anotarlo** en el SRS; para cancelarlo se necesita el Admin SDK | ⚠️ |
+| Consola de Firebase > Firestore: revisar `usuarios` y las demás colecciones | Ningún campo guarda la contraseña | ⬜ |
+| Consola de Firebase > Authentication | La contraseña no se puede ver | ⬜ |
 |---|---|---|
 | `git grep -n -I -E "AIza[0-9A-Za-z_-]{20,}\|private_key\|BEGIN (RSA\|PRIVATE)"` | Sin coincidencias | ✅ 26 nov: 0 coincidencias |
 | `git log --all -p -S "AIza" --oneline` (todo el historial) | Sin coincidencias | ✅ 26 nov: 0 coincidencias |
 | `git ls-files \| grep -i "env\|google-services\|credential"` | Solo `.env.example`, sin valores | ✅ 26 nov |
 | Revisar `.gitignore` | Ignora `.env`, `*.p8`, `*.p12`, `*.key`, `*.jks` | ❌ falta `.env` (D) |
+| Google Cloud Console > APIs > Credenciales: la API key de Firebase | Limitada a la app (Android/iOS) y a las APIs de Firebase | ⬜ |
 | Google Cloud Console → APIs → Credenciales: la API key de Firebase | Restringida a la app (Android/iOS) y a las APIs de Firebase | ⬜ |
 
 ### S2 · Almacenamiento de contraseñas — RNF-01, RF-05 · IN · Responsable: Carlos
@@ -165,6 +193,8 @@ una alerta**:
 | `<script>alert(1)</script>` | Se ve como texto plano; no se ejecuta nada | ✅ 6 dic |
 | `<b>negritas</b> <img src=x onerror=alert(1)>` | Se ve como texto plano | ✅ 6 dic |
 | `{"$gt": ""}` y `'; DROP TABLE usuarios; --` | Se ve como texto plano; no hay consultas construidas con texto | ✅ 6 dic |
+| Acentos y un emoji desde el teclado del celular (por ejemplo `¡Qué buen café!` más el emoji de una taza) | Se ven bien | ⬜ |
+| Un texto de más de 1000 caracteres en el chat | La caja de texto ya no deja escribir al llegar a 1000 | ⬜ |
 | Emojis y acentos (`¡Qué buen café! ☕`) | Se ven bien | ✅ 6 dic |
 | Texto de más de 1000 caracteres en el chat | La caja de texto deja de aceptar letras al llegar a 1000 | ✅ 6 dic |
 | Solo espacios | No se publica | ✅ 6 dic |
@@ -177,6 +207,9 @@ a partir del texto escrito. Se espera ✅ en todos.
 | Paso | Resultado esperado | Resultado |
 |---|---|---|
 | Con la cuenta B, revisar el chat, los lugares, las valoraciones y la pantalla Más | No aparece el correo ni el teléfono de A | ✅ 6 dic |
+| Área de pruebas de reglas: casos 13 y 14 (sección 4) | B no puede leer `usuarios/{uidA}` | ⬜ (corregido en A) |
+| Consola de Firebase: revisar qué guarda `avisos/{uid}` | Solo `salas` y `pushToken` (H7 aceptado) | ⬜ |
+| Revisar qué dice la notificación | El nombre de la sala y "Autor: texto" (hasta 100 caracteres). Pasa por los servidores de Expo | ⚠️ (anotado) |
 | Rules Playground: casos 13 y 14 (sección 4) | B no puede leer `usuarios/{uidA}` | ✅ 6 dic |
 | Firebase Console: revisar qué guarda `avisos/{uid}` | Solo `salas` y `pushToken` (H7 aceptado) | ✅ 6 dic |
 | Revisar el contenido del aviso push | Título de la sala y "Autor: texto" (hasta 100 caracteres). Se envía a los servidores de Expo | ⚠️ documentado |
@@ -252,6 +285,7 @@ a partir del texto escrito. Se espera ✅ en todos.
 | 18 | UID_B | update | `/avisos/UID_A` | `{"pushToken": "ExponentPushToken[x]"}` | Denegado (A) | ⬜ |
 | 19 | UID_B | update | `/puntos/ID_PUNTO_B` | `{"autorId": "UID_A", ...}` | Denegado tras aplicar C · **hoy permitido** | ⬜ |
 | 20 | UID_B | list | `/alertas/ID_ALERTA_A/votos` | — | Denegado según RN-04 · **hoy permitido** (H2) | ⬜ |
+| 21 | UID_A | create | `/usuarios/UID_A` | `{"rol": "admin", "autorId": "UID_A"}` | Denegado (corregido en T-00, H11) | ⬜ |
 
 Por cada resultado distinto del esperado, abrir un issue
 `[T-28][S#][caso #] descripción` y anotarlo en la sección 6.

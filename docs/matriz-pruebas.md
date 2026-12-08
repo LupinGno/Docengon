@@ -254,4 +254,5 @@ método de verificación, el responsable y el resultado.
 | CB-FLU | 1 a 4 | `__tests__/lib/filtros-lugares.test.ts` | RF-27 |
 | CB-VLR | 1 a 9 | `__tests__/lib/valoraciones.test.ts` | RF-28, RF-29 |
 | CB-NOT | 1 a 5 | `__tests__/lib/notificaciones.test.ts` | RF-24 |
+| CB-PRM | 1 a 4 | `__tests__/lib/permisos.test.ts` | RF-13, RF-29, RF-45 |
 | DAT | 1 a 4 (validación de datos, no caja blanca) | `__tests__/datos/lugares-piloto.test.ts` | RF-26, RF-27, A-8 ([`datos-piloto.md`](datos-piloto.md)) |
