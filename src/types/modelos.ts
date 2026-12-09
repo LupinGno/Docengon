@@ -88,11 +88,12 @@ export type Mensaje = {
   autorNombre: string;
   fecha: number; // Date.now()
   respuestaA?: Cita; // solo si el mensaje responde a otro (RF-22)
+  oculto?: boolean; // RF-45: un admin lo ocultó tras un reporte (T-18)
 };
 
 // RF-25 (SRS 6.1, ReporteContenido). Colección: "reportes"
 // Id del documento = idReporte(contenidoId, autorId): un reporte por persona por mensaje.
-export type EstadoReporte = 'pendiente' | 'resuelto';
+export type EstadoReporte = 'pendiente' | 'resuelto' | 'descartado'; // descartado: T-18
 
 export type Reporte = {
   id: string;

@@ -9,6 +9,7 @@ import type { Lugar } from '../../types/modelos';
 import { colores, estilos } from '../../constants/tema';
 import { CATEGORIAS_LUGAR, filtrarLugares, TODAS } from '../../lib/lugares';
 import { REGIONES } from '../../lib/salas';
+import { soloVisibles } from '../../lib/moderacion'; // RF-45 (T-18)
 
 /** Fila horizontal de chips con "Todas" al inicio. */
 function Filtro({ titulo, opciones, valor, onElegir }: { titulo: string; opciones: string[]; valor: string; onElegir: (o: string) => void }) {
@@ -37,7 +38,7 @@ export default function Lugares() {
   const [categoria, setCategoria] = useState(TODAS);
 
   // Se ordena en la app (más reciente primero) para no requerir un índice en Firestore
-  useEffect(() => escuchar<Lugar>('lugares', (l) => setLugares(l.sort((a, b) => b.fecha - a.fecha))), []);
+  useEffect(() => escuchar<Lugar>('lugares', (l) => setLugares(soloVisibles(l).sort((a, b) => b.fecha - a.fecha))), []);
 
   const lista = useMemo(() => filtrarLugares(lugares, localidad, categoria), [lugares, localidad, categoria]);
   const filtrando = localidad !== TODAS || categoria !== TODAS;

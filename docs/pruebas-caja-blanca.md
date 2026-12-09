@@ -1006,7 +1006,7 @@ El mapa real necesita el celular; en las pruebas se simulan `Circle` y `Marker` 
 | Leyenda | 1 | — | Alto, Medio, Bajo | CB-LEY-1 | Pasa |
 | `alMantenerPresionado` | 1 | mantener presionado | 4 opciones: Agregar punto, Reportar alerta, Registrar parada aquí, Cancelar | CB-ACC-1 | Pasa |
 | | | "Agregar punto" | `/punto/nuevo` con `lat` y `lon` | CB-ACC-2 | Pasa |
-| | | "Reportar alerta" | pestaña `/alertas`, donde está el formulario (H16) | CB-ACC-3 | Pasa |
+| | | "Reportar alerta aquí" | pestaña `/alertas` con `lat` y `lon`: el formulario se abre con ese lugar marcado (H16, H25) | CB-ACC-3 | Pasa |
 | `abrirZona` | 2 (`if`) | zona de un punto | `/punto/p1` | CB-ACC-4 | Pasa |
 | | | zona de una alerta | `/alertas` | CB-ACC-5 | Pasa |
 
@@ -1177,7 +1177,7 @@ Se numeran desde H11 para no repetir los de `revision-seguridad.md` (H1 a H10).
 | H13 | punto/editar/[id].tsx | Al programar la edición se pasaba el punto completo como `coordenada`; al guardar, sus datos viejos (nombre, categoría) se esparcían después de los nuevos y los pisaban. Encontrado al revisar el código antes de probar. | Corregido en T-02: la pantalla pasa solo latitud y longitud y el formulario solo toma esas dos. Prueba de regresión CB-FRM-6. |
 | H14 | components/mapa/FiltrosMapa.tsx | FiltrosMapa importaba el color de transporte desde CapaParadas, que a su vez importa el módulo nativo del mapa. En Jest no existe ese módulo y la suite de FiltrosMapa dejaba de correr ("Test suite failed to run"), aunque el resumen seguía diciendo que todas las pruebas pasaban. | Corregido en T-14: la constante se movió a `src/lib/transporte.ts`, que no depende del mapa. Desde entonces se revisa también la línea "Test Suites:" del reporte, no solo "Tests:". |
 | H15 | hooks/usePreferenciasMapa.ts y (tabs)/index.tsx | En la prueba manual de RF-04 las preferencias no se conservaban al reabrir la app. Al abrir el mapa, Android avisa su región inicial antes de que llegue el perfil; esa región cuenta como cambio de zoom y `cambiar` guardaba las preferencias por defecto encima de las del docente. | Corregido: `cambiar` no guarda mientras el perfil no llega y en pantalla solo aplica lo que cambió; el mapa ignora la región inicial. Prueba de regresión CB-PRF-5 (falla con el código anterior). |
-| H16 | components/mapa/acciones.ts | "Reportar alerta aquí" mandaba a `/alerta/nueva`, una pantalla que no existe: el formulario de alertas quedó en la pestaña Alertas. En Jest no se notaba porque las rutas tipadas solo se generan al correr `expo start`; en la máquina de José, `tsc` lo marcó como error. | Corregido: la opción se llama "Reportar alerta" y abre la pestaña `/alertas`. El formulario usa la ubicación del celular, no la del mapa. CB-ACC-3 actualizada. |
+| H16 | components/mapa/acciones.ts | "Reportar alerta aquí" mandaba a `/alerta/nueva`, una pantalla que no existe: el formulario de alertas quedó en la pestaña Alertas. En Jest no se notaba porque las rutas tipadas solo se generan al correr `expo start`; en la máquina de José, `tsc` lo marcó como error. | Corregido: la opción se llama "Reportar alerta" y abre la pestaña `/alertas`. El formulario usaba la ubicación del celular, no la del mapa (ver H25). CB-ACC-3 actualizada. |
 | H17 | package.json (configuración de Jest) | En GitHub Actions la prueba CB-LST-1 fallaba a veces con "Exceeded timeout of 5000 ms": es la primera prueba de su archivo que dibuja una pantalla y toca un botón, y en el servidor de CI esa primera vez tarda más de 5 s. En las computadoras del equipo pasaba. | Corregido: `testTimeout` de 15 000 ms para todas las pruebas. No se quitó ni se saltó ninguna prueba; solo se da más tiempo al arranque. |
 
 ## 25. Hospedaje (RF-35 a RF-38) — `src/lib/hospedaje.ts`
@@ -1300,3 +1300,63 @@ Responsable: Carlos (T-15).
 - [ ] **RF-08:** Más → Cerrar sesión → la app regresa al inicio de sesión y no deja entrar a las pestañas.
 - [ ] **RF-09:** crear una cuenta de prueba → eliminarla → ya no puede iniciar sesión y su documento en `usuarios` no existe.
 - [ ] **RF-06:** bloquear la cuenta con 3 intentos → **Contactar a soporte** abre el correo con asunto y cuerpo.
+
+### H25 (01/12/2026, Carlos): las alertas aparecían donde estaba el docente, no donde ocurrieron
+
+**Qué pasaba:** el formulario de alertas tomaba la ubicación del GPS del celular. Daba igual la localidad
+elegida o el lugar donde se mantuvo presionado el mapa: la alerta y su zona de riesgo aparecían donde
+estaba quien la reportó. Además exponía la posición exacta de esa persona (hallazgo H2 de T-28).
+
+**Corrección:** el formulario trae un minimapa (`SelectorUbicacion`) para marcar dónde ocurrió. Desde el
+mapa, "Reportar alerta aquí" abre la pestaña Alertas con ese lugar ya marcado. Si no se marca nada, se usa
+el centro de la localidad elegida. El GPS solo se usa si el docente toca "Usar mi ubicación".
+
+**Prueba manual:** mantener presionado el mapa en Moroleón → "Reportar alerta aquí" → publicar → la zona
+aparece en ese punto de Moroleón. Desde la pestaña, elegir Uriangato sin marcar el mapa → aparece en el centro de Uriangato.
+
+## 27. Moderación y roles (RF-43, RF-45) — `src/lib/moderacion.ts`
+
+Responsable: Carlos (T-18). `firestore.rules` ya exige `esAdmin()` para leer `reportes` y la lista de
+`usuarios`, para resolver reportes, para ocultar mensajes (`mensajes`: `allow update: if esAdmin()`) y para cambiar roles.
+
+### `soloVisibles(lista)` — 1 decisión compuesta (`'oculto' in x && x.oculto === true`) → **V(G) = 2** · `puedeModerar(rol)` — **V(G) = 1**
+
+Los tres casos cubren las dos condiciones del `&&`: sin el campo, con el campo en `false` y con el campo en `true`.
+
+| Caso | Entrada | Resultado esperado |
+|---|---|---|
+| CB-MOD-1 | Elementos sin el campo `oculto` | Todos visibles |
+| CB-MOD-2 | `oculto: false` | Visible |
+| CB-MOD-3 | `oculto: true` | Oculto |
+| CB-MOD-4 | `puedeModerar('docente')`, `puedeModerar(undefined)` y `puedeModerar('admin')` | `false`, `false` y `true` |
+
+### `puedeCambiarRol(actor, objetivoUid)` — 1 `if` → **V(G) = 2**
+
+| Caso | Entrada | Resultado esperado |
+|---|---|---|
+| CB-ROL-1 | Actor docente | `false` |
+| CB-ROL-2 | Admin sobre sí mismo (así siempre queda al menos un admin) | `false` |
+| CB-ROL-3 | Admin sobre otro usuario | `true` |
+
+### `reportesPendientes` y `reportesDelMismoContenido` — **V(G) = 1**
+
+| Caso | Entrada | Resultado esperado |
+|---|---|---|
+| CB-MOD-5 | Reportes pendientes, resueltos y descartados | Solo los pendientes, el más reciente primero |
+| CB-MOD-6 | Dos reportes pendientes del mismo mensaje y uno de otro | Los dos del mismo mensaje (al ocultarlo se resuelven ambos) |
+
+### Dónde se aplica `soloVisibles`
+
+Chat (`(tabs)/chat.tsx`), alertas, lugares y hospedaje. Hoy solo los **mensajes** se pueden reportar
+desde la app (RF-25), así que el botón **Ocultar mensaje** de Administración solo oculta mensajes. Las demás
+listas ya respetan `oculto: true` por si un admin oculta algo desde la consola.
+
+### Pruebas manuales (criterios del SRS; 3 cuentas: Carlos admin, A y B docentes)
+
+- [ ] **RF-45:** B reporta un mensaje de A → Carlos lo ve en **Más → Administración → Reportes** → **Ocultar mensaje** → A y B ya no lo ven en el chat.
+- [ ] **RF-45:** otro reporte → **Descartar** → el mensaje sigue visible y el reporte desaparece de la lista.
+- [ ] **RF-43:** Carlos hace admin a A → A ve **Administración** en el menú y puede ocultar.
+- [ ] **RF-43:** Carlos le quita el rol a A → la opción desaparece.
+- [ ] **RF-43:** Carlos no ve el botón para cambiar su propio rol.
+- [ ] B (docente) no ve **Administración** en el menú.
+

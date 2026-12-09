@@ -27,6 +27,7 @@ import { idSala, MAX_MENSAJE, REGIONES, TEMAS, tituloSala } from '../../lib/sala
 import { citaDe } from '../../lib/respuestas';
 import { salaDeNotificacion } from '../../lib/notificaciones';
 import ReportarMensaje from '../../components/ReportarMensaje';
+import { soloVisibles } from '../../lib/moderacion'; // RF-45: no mostrar mensajes ocultos (T-18)
 
 /**
  * RF-24: tocar una notificación abre /chat?region=…&tema=…&t=… (t cambia en cada toque).
@@ -70,7 +71,7 @@ export default function Chat() {
 
   // Se ordena en la app para no requerir un índice compuesto en Firestore
   useEffect(
-    () => escuchar<Mensaje>('mensajes', (m) => setMensajes(m.sort((a, b) => b.fecha - a.fecha)), where('sala', '==', sala)),
+    () => escuchar<Mensaje>('mensajes', (m) => setMensajes(soloVisibles(m).sort((a, b) => b.fecha - a.fecha)), where('sala', '==', sala)),
     [sala],
   );
 
