@@ -29,3 +29,7 @@ Cada decisión de diseño que afecte requisitos, datos o pruebas se anota aquí,
 | 27/11/2026 | Duración del trayecto opcional, de 1 a 300 minutos | Evita datos absurdos sin obligar a capturarla | RF-41, RF-42 | T-17 |
 | 27/11/2026 | Se registra quién y cuándo actualizó los horarios | Da confianza a la información comunitaria | RF-42 | T-17 |
 | 27/11/2026 | "Reportar alerta" desde el mapa abre la pestaña Alertas (antes "Reportar alerta aquí" a una pantalla que no existía) | El formulario de alertas quedó en esa pestaña y usa la ubicación del celular (H16) | RF-30 | T-11 |
+| 01/12/2026 | El contacto de hospedaje es un teléfono de 10 dígitos que sirve para Llamar y para WhatsApp, y solo se publica si el arrendador dio su consentimiento (casilla obligatoria, guardada como `consentimiento: true`) | Restricción 2.5 del SRS sobre datos de terceros | RF-36, RF-38 | T-12 |
+| 01/12/2026 | La ubicación del hospedaje es opcional; si no se marca, se guarda el centro de la localidad | El docente puede no conocer la ubicación exacta; además no expone el domicilio exacto | RF-35 | T-12 |
+| 01/12/2026 | `hospedajes` tiene su propio bloque en `firestore.rules` con revisión de campos y `autorId` fijo al editar | Corrige el hallazgo H3 para esta colección | RF-36 | T-12 |
+| 01/12/2026 | 9 hospedajes ficticios de prueba (`scripts/datos/hospedajes-prueba.json`) que se borran antes del piloto con `npm run cargar:hospedajes -- --borrar` | Probar filtros y contacto sin publicar 9 veces a mano | RF-35, RF-37 | T-09 |

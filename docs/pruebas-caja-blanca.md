@@ -1178,3 +1178,81 @@ Se numeran desde H11 para no repetir los de `revision-seguridad.md` (H1 a H10).
 | H15 | hooks/usePreferenciasMapa.ts y (tabs)/index.tsx | En la prueba manual de RF-04 las preferencias no se conservaban al reabrir la app. Al abrir el mapa, Android avisa su región inicial antes de que llegue el perfil; esa región cuenta como cambio de zoom y `cambiar` guardaba las preferencias por defecto encima de las del docente. | Corregido: `cambiar` no guarda mientras el perfil no llega y en pantalla solo aplica lo que cambió; el mapa ignora la región inicial. Prueba de regresión CB-PRF-5 (falla con el código anterior). |
 | H16 | components/mapa/acciones.ts | "Reportar alerta aquí" mandaba a `/alerta/nueva`, una pantalla que no existe: el formulario de alertas quedó en la pestaña Alertas. En Jest no se notaba porque las rutas tipadas solo se generan al correr `expo start`; en la máquina de José, `tsc` lo marcó como error. | Corregido: la opción se llama "Reportar alerta" y abre la pestaña `/alertas`. El formulario usa la ubicación del celular, no la del mapa. CB-ACC-3 actualizada. |
 | H17 | package.json (configuración de Jest) | En GitHub Actions la prueba CB-LST-1 fallaba a veces con "Exceeded timeout of 5000 ms": es la primera prueba de su archivo que dibuja una pantalla y toca un botón, y en el servidor de CI esa primera vez tarda más de 5 s. En las computadoras del equipo pasaba. | Corregido: `testTimeout` de 15 000 ms para todas las pruebas. No se quitó ni se saltó ninguna prueba; solo se da más tiempo al arranque. |
+
+## 25. Hospedaje (RF-35 a RF-38) — `src/lib/hospedaje.ts`
+
+Responsable: Carlos (T-09 y T-12). `firestore.rules` (`hospedajeValido`) repite las mismas validaciones.
+
+### `filtrarHospedajes(lista, filtros)` — **V(G) = 9**
+
+La función interna del `filter` tiene 4 `if` y cada uno lleva un `&&`:
+
+```
+if (f.localidad && h.localidad !== f.localidad)            → 2 decisiones
+if (f.tipo && h.tipo !== f.tipo)                           → 2
+if (f.precioMin !== undefined && h.precio < f.precioMin)   → 2
+if (f.precioMax !== undefined && h.precio > f.precioMax)   → 2
+                                                  V(G) = 8 + 1 = 9
+```
+
+Está cerca del límite de 10: si se agrega otro filtro, hay que dividirla. Se usa `!== undefined`
+(y no solo `f.precioMin &&`) para que un precio mínimo de **0** sí cuente como filtro (CB-HOS-8).
+
+| Caso | Entrada | Resultado esperado |
+|---|---|---|
+| CB-HOS-1 | Sin filtros | Los 7 de la lista |
+| CB-HOS-2 | Localidad Uriangato | Solo los de Uriangato |
+| CB-HOS-3 | Tipo casa | Solo casas |
+| CB-HOS-4 | precioMin 2000 | Excluye el de $1,999 |
+| CB-HOS-5 | precioMax 2500 | Incluye el de $2,500 exacto (límite) |
+| CB-HOS-6 | precioMax 2500 | Excluye el de $2,501 |
+| CB-HOS-7 | Moroleón + cuarto + máximo 3000 | Solo los que cumplen las 3 condiciones |
+| CB-HOS-8 | precioMin 0 | No filtra de más (el 0 no se confunde con "sin filtro") |
+
+### `precioDeTexto(texto)` — 1 decisión → **V(G) = 2** · `formatearPrecio(p)` — **V(G) = 1**
+
+| Caso | Entrada | Resultado esperado |
+|---|---|---|
+| CB-HOS-9 | `''` o `'abc'` | `undefined` (sin filtro) |
+| CB-HOS-10 | `'$2,500'` y `'0'` | `2500` y `0` |
+| CB-HOS-11 | `formatearPrecio(2500)` | `'$2,500 / mes'` |
+
+### `enlaceContacto(telefono, medio)` — 1 decisión → **V(G) = 2**
+
+| Caso | Entrada | Resultado esperado |
+|---|---|---|
+| CB-CTO-1 | `('445 123 4567', 'whatsapp')` | `'https://wa.me/524451234567'` |
+| CB-CTO-2 | `('4451234567', 'llamar')` | `'tel:4451234567'` |
+
+### `validarHospedaje(borrador)` — 7 `if` → **V(G) = 8**
+
+El plan proponía 6 `if` (V(G) = 7). Se agregó el séptimo para la casilla de consentimiento del
+arrendador (restricción 2.5 del SRS sobre datos de terceros), así se prueba igual que los demás campos.
+
+| Caso | Camino | Resultado esperado |
+|---|---|---|
+| CB-HPV-1 | Título vacío (solo espacios) | "Escribe un título." |
+| CB-HPV-2 | Tipo inválido | "Elige cuarto o casa." |
+| CB-HPV-3 | Sin localidad | "Elige la localidad." |
+| CB-HPV-4 | Precio 0 | "Escribe un precio mayor a 0." |
+| CB-HPV-5 | Descripción de menos de 20 caracteres | "Describe el lugar (mínimo 20 caracteres)." |
+| CB-HPV-6 | Teléfono con letras | "El teléfono debe tener 10 dígitos." |
+| CB-HPV-7 | Precio `NaN` (campo vacío) | Error de precio (`!(NaN > 0)` es verdadero) |
+| CB-HPV-8 | Teléfono de 9 dígitos (límite) | "El teléfono debe tener 10 dígitos." |
+| CB-HPV-9 | Todo válido | `null` |
+| CB-HPV-10 | Sin consentimiento del arrendador | "Confirma que el arrendador aceptó publicar su teléfono." |
+
+### `armarHospedaje(borrador, ubicacion)` — 1 decisión (`??`) → **V(G) = 2**
+
+| Caso | Camino | Resultado esperado |
+|---|---|---|
+| CB-HPV-11 | Con ubicación marcada | Usa esa ubicación; título sin espacios sobrantes; teléfono solo con dígitos |
+| CB-HPV-12 | Sin ubicación | Centro de la localidad (la ubicación es opcional) |
+
+### Pruebas manuales (criterios del SRS)
+
+- [ ] **RF-35 y RF-37:** con los 9 de prueba (`npm run cargar:hospedajes`), sin filtros se ven los 9;
+      cada filtro por separado y combinados dan lo mismo que contar a mano; en los campos de precio no se pueden escribir letras.
+- [ ] **RF-36:** publicar un hospedaje con el teléfono de un compañero; sin marcar la casilla de consentimiento no deja publicar.
+- [ ] **RF-38:** en la ficha, **Llamar** abre el marcador y **WhatsApp** abre el chat con ese número.
+- [ ] Editar y eliminar: solo quien lo publicó (o un admin) ve los botones.
