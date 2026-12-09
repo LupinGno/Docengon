@@ -41,3 +41,6 @@ Cada decisión de diseño que afecte requisitos, datos o pruebas se anota aquí,
 | 01/12/2026 | Ocultar en lugar de borrar: el admin marca el mensaje con `oculto: true` y el reporte queda como `resuelto` (o `descartado`) | El contenido queda para revisión y se puede deshacer desde la consola | RF-45 | T-18 |
 | 01/12/2026 | Un admin no puede cambiar su propio rol | Siempre queda al menos un administrador | RF-43 | T-18 |
 | 01/12/2026 | `.gitignore` también ignora `.env` | Corrige el hallazgo H6: `firebase.ts` menciona `.env` y antes solo se ignoraba `.env*.local` | RNF-01 | T-18 |
+| 01/12/2026 | Carga por lote todo o nada: si una fila tiene error no se sube ninguna; las filas con `id` actualizan en lugar de duplicar | No dejar datos a medias y poder corregir el archivo y volver a cargarlo | RF-44 | T-22 |
+| 01/12/2026 | El script de lote inicia sesión con una cuenta normal (`CARGA_CORREO`), no con una llave de administrador | `firestore.rules` revisa cada documento igual que desde la app; es la misma cuenta que usa `cargar:lugares` | RF-44 | T-22 |
+| 01/12/2026 | El script es `.mjs` y se corre con `tsx` | Así usa la misma validación de `src/lib/lote.ts` (con pruebas) sin que `tsc` revise código de Node | RF-44 | T-22 |

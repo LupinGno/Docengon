@@ -1,0 +1,13 @@
+[
+  {
+    "titulo": "(Ejemplo) Cuarto amueblado",
+    "tipo": "cuarto",
+    "localidad": "Yuriria",
+    "precio": 1800,
+    "descripcion": "Escribe aquí servicios incluidos, reglas y distancia a la escuela.",
+    "contacto": "4450000000",
+    "consentimiento": false,
+    "latitud": 20.209,
+    "longitud": -101.133
+  }
+]

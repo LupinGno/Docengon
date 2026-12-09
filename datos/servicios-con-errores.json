@@ -1,0 +1,32 @@
+[
+  {
+    "id": "lote-s01",
+    "nombre": "Farmacia Guadalajara Yuriria",
+    "tipo": "farmacia",
+    "latitud": 20.2105,
+    "longitud": -101.132,
+    "direccion": "Calle Morelos, centro",
+    "horario": "8:00 a 22:00",
+    "telefono": "4450000101"
+  },
+  {
+    "id": "lote-s02",
+    "nombre": "Farmacia del Ahorro Yuriria",
+    "tipo": "farmacia",
+    "latitud": 20.2088,
+    "longitud": -101.1345,
+    "direccion": "Av. Juárez",
+    "horario": "8:00 a 21:00",
+    "telefono": "44512"
+  },
+  {
+    "id": "lote-s03",
+    "nombre": "Papelería La Escuela",
+    "tipo": "hospital",
+    "latitud": 20.212,
+    "longitud": -101.1305,
+    "direccion": "Calle Hidalgo",
+    "horario": "9:00 a 20:00",
+    "telefono": "4450000103"
+  }
+]
