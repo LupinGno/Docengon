@@ -15,6 +15,8 @@ export type Usuario = {
   correo: string;
   rol: 'docente' | 'admin';
   institucion: string;
+  niveles?: string[]; // Preescolar, Primaria, Secundaria, Media superior
+  areas?: string[]; // áreas de enseñanza
   creado: number;
 };
 
@@ -35,6 +37,8 @@ export type Perfil = {
   correo: string;
   rol: Rol;
   institucion?: string;
+  niveles?: string[];
+  areas?: string[];
   preferencias?: Record<string, unknown>; // filtros del mapa
 };
 

@@ -69,8 +69,8 @@ método de verificación, el responsable y el resultado.
 
 | ID | Prioridad | Pruebas CB | Prueba manual (criterio del SRS) | Método | Responsable | ✅/❌ | Piloto |
 |---|---|---|---|---|---|---|---|
-| RF-01 | Media | — | Crear un perfil, cerrar sesión y comprobar que la información se conserva | PF | Carlos | ✅ | ⬜ |
-| RF-02 | Media | — | Cambiar una preferencia y verificar que las contribuciones anteriores conservan contenido y autoría | PF | Carlos | ✅ | ⬜ |
+| RF-01 | Media | CB-PER-1 a 7 | Crear un perfil, cerrar sesión y comprobar que la información se conserva | PF | Carlos | ✅ | ⬜ |
+| RF-02 | Media | CB-PER-1 a 4 | Cambiar una preferencia y verificar que las contribuciones anteriores conservan contenido y autoría | PF | Carlos | ✅ | ⬜ |
 | RF-03 | Baja | — | Cambiar el idioma y comprobar que las etiquetas se actualizan sin reiniciar los datos | PF | Por asignar | N/A | N/A |
 | RF-04 | Media | CB-MAP-1 a 4, CB-PRF-1 a 6 | Configurar las categorías visibles y comprobar que el mapa las respeta en la siguiente sesión | PF | José (T-05) | ✅ | ⬜ |
 
@@ -79,10 +79,10 @@ método de verificación, el responsable y el resultado.
 | ID | Prioridad | Pruebas CB | Prueba manual (criterio del SRS) | Método | Responsable | ✅/❌ | Piloto |
 |---|---|---|---|---|---|---|---|
 | RF-05 | Alta | CB-VAL-1 a 6 | Registrar una cuenta y verificar mediante auditoría que la contraseña está cifrada | PF, IN | Carlos | ✅ | ⬜ |
-| RF-06 | Alta | CB-INT-1 a 6, CB-LOG-1 a 9 | Iniciar sesión con credenciales válidas e inválidas; al tercer intento la cuenta se bloquea | PF, PS | Carlos | ❌ (H4, #18: el bloqueo no persiste al reabrir) | ⬜ |
-| RF-07 | Media | — | Solicitar el restablecimiento y completar el cambio de contraseña | PF | Carlos | ✅ | ⬜ |
+| RF-06 | Alta | CB-INT-1 a 6, CB-LOG-1 a 10, CB-PER-6 | Iniciar sesión con credenciales válidas e inválidas; al tercer intento la cuenta se bloquea | PF, PS | Carlos | ❌ (H4, #18: el bloqueo no persiste al reabrir) | ⬜ |
+| RF-07 | Media | CB-REC-1 a 3 | Solicitar el restablecimiento y completar el cambio de contraseña | PF | Carlos | ✅ | ⬜ |
 | RF-08 | Media | — | Cerrar sesión y comprobar que las funciones protegidas piden autenticación otra vez | PF, PS | Carlos | ✅ | ⬜ |
-| RF-09 | Media | — | Editar un dato y eliminar una cuenta de prueba confirmando la acción | PF | Carlos | ✅ | ⬜ |
+| RF-09 | Media | CB-CTA-1 a 4 | Editar un dato y eliminar una cuenta de prueba confirmando la acción | PF | Carlos | ✅ | ⬜ |
 
 ### 4.3 Mapa interactivo — CU-03
 

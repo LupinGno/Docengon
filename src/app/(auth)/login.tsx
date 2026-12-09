@@ -1,11 +1,13 @@
-// inicio de sesión con máximo 3 intentos. Responsable: Carlos
+// Inicio de sesión: máximo 3 intentos y soporte al bloquearse
+// Enlace para recuperar la contraseña
 import { useState } from 'react';
-import { ActivityIndicator, Pressable, Text, TextInput, View } from 'react-native';
+import { ActivityIndicator, Linking, Pressable, Text, TextInput, View } from 'react-native';
 import { router } from 'expo-router';
 import { iniciarSesion } from '../../services/auth';
 import { estadoInicial, intentosRestantes, registrarExito, registrarFallo } from '../../lib/intentos';
 import { mensajeDeError } from '../../lib/errores';
-import { estilos } from '../../constants/tema';
+import { enlaceSoporte } from '../../lib/perfil';
+import { colores, estilos } from '../../constants/tema';
 
 export default function Login() {
   const [correo, setCorreo] = useState('');
@@ -46,6 +48,7 @@ export default function Login() {
       <TextInput
         style={estilos.input}
         placeholder="Correo"
+        placeholderTextColor={colores.textoSuave}
         autoCapitalize="none"
         keyboardType="email-address"
         value={correo}
@@ -54,6 +57,7 @@ export default function Login() {
       <TextInput
         style={estilos.input}
         placeholder="Contraseña"
+        placeholderTextColor={colores.textoSuave}
         secureTextEntry
         value={contrasena}
         onChangeText={setContrasena}
@@ -69,6 +73,15 @@ export default function Login() {
         {cargando ? <ActivityIndicator color="#fff" /> : <Text style={estilos.textoBoton}>Entrar</Text>}
       </Pressable>
 
+      {intentos.bloqueada ? (
+        <Pressable style={[estilos.boton, { marginTop: 12 }]} onPress={() => Linking.openURL(enlaceSoporte(correo))}>
+          <Text style={estilos.textoBoton}>Contactar a soporte</Text>
+        </Pressable>
+      ) : null}
+
+      <Pressable onPress={() => router.push('/recuperar')}>
+        <Text style={estilos.enlace}>¿Olvidaste tu contraseña?</Text>
+      </Pressable>
       <Pressable onPress={() => router.push('/registro')}>
         <Text style={estilos.enlace}>¿No tienes cuenta? Regístrate</Text>
       </Pressable>
