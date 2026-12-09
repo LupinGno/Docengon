@@ -61,7 +61,10 @@ export default function Mapa() {
         initialRegion={REGION_PILOTO}
         showsUserLocation={permitida}
         onRegionChangeComplete={(r) => {
-          if (zoomCambio(prefs.zoomDelta, r.latitudeDelta)) cambiar({ zoomDelta: r.latitudeDelta });
+          // La región inicial no se guarda
+          if (zoomAplicado.current && zoomCambio(prefs.zoomDelta, r.latitudeDelta)) {
+            cambiar({ zoomDelta: r.latitudeDelta });
+          }
         }}
         onLongPress={(e) => alMantenerPresionado(e.nativeEvent.coordinate)}
       >
