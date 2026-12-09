@@ -131,7 +131,7 @@ método de verificación, el responsable y el resultado.
 | RF-30 | Alta | — | Registrar una alerta con descripción y comprobar su publicación en la zona | PF | Carlos | ⬜ | ⬜ |
 | RF-31 | Alta | CB-ZON-1 a 8, CB-CRI-1 a 3 | Toda zona marcada como riesgo despliega su alerta | PF, DE | Carlos, José | ✅ | ⬜ |
 | RF-32 | Media | CB-ZON-5, CB-CRI-1, CB-LEY-1 | Registrar alertas de distinto nivel y comprobar la clasificación mostrada | PF | Carlos | ⬜ | ⬜ |
-| RF-33 | Media | — | Simular cercanía a una zona con alerta y comprobar la notificación | PF | Carlos | ⬜ | ⬜ |
+| RF-33 | Media | CB-CER-1 a 10 | Simular cercanía a una zona con alerta y comprobar la notificación | PF | Carlos | ⬜ | ⬜ |
 | RF-34 | Media | — | Confirmar una alerta existente y comprobar que su estado se actualiza | PF | Carlos | ⬜ | ⬜ |
 
 ### 4.8 Hospedaje — CU-08

@@ -4,6 +4,7 @@ import { ActivityIndicator, View } from 'react-native';
 import { Stack, useRouter, useSegments } from 'expo-router';
 import { AuthProvider, useAuth } from '../context/AuthContext';
 import Notificaciones from '../components/Notificaciones';
+import AvisosCercania from '../components/AvisosCercania';
 
 function Guardia() {
   const { usuario, cargando } = useAuth();
@@ -34,6 +35,8 @@ export default function RootLayout() {
       <Guardia />
       {/* RF-24: avisos de mensajes nuevos (Alexis) */}
       <Notificaciones />
+      {/* RF-33: aviso al acercarse a una zona con alerta (Carlos) */}
+      <AvisosCercania />
     </AuthProvider>
   );
 }
