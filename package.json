@@ -52,7 +52,8 @@
     "test": "jest",
     "test:cobertura": "jest --coverage",
     "revisar": "tsc --noEmit && expo lint && jest --coverage",
-    "cargar:lugares": "node --env-file-if-exists=.env.local scripts/cargar-lugares.mjs"
+    "cargar:lugares": "node --env-file-if-exists=.env.local scripts/cargar-lugares.mjs",
+    "cargar:hospedajes": "node --env-file-if-exists=.env.local scripts/cargar-hospedajes.mjs"
   },
   "private": true,
   "jest": {

@@ -1,0 +1,104 @@
+{
+  "_nota": "Hospedajes FICTICIOS para probar filtros y contacto (T-09, T-12). El teléfono es de prueba: cámbienlo por el de un compañero para probar Llamar y WhatsApp. Bórrenlos antes del piloto con: npm run cargar:hospedajes -- --borrar",
+  "hospedajes": [
+    {
+      "id": "prueba-y1",
+      "titulo": "Cuarto amueblado cerca del centro",
+      "tipo": "cuarto",
+      "localidad": "Yuriria",
+      "precio": 1800,
+      "descripcion": "Cuarto con cama, escritorio, baño compartido y agua caliente. A 5 minutos del jardín principal.",
+      "contacto": "4450000000",
+      "latitud": 20.209,
+      "longitud": -101.133
+    },
+    {
+      "id": "prueba-y2",
+      "titulo": "Casa pequeña junto a la laguna",
+      "tipo": "casa",
+      "localidad": "Yuriria",
+      "precio": 4200,
+      "descripcion": "Casa de dos recámaras con cocina equipada y patio. Ideal para compartir entre dos docentes.",
+      "contacto": "4450000000",
+      "latitud": 20.215,
+      "longitud": -101.129
+    },
+    {
+      "id": "prueba-y3",
+      "titulo": "Cuarto con baño propio",
+      "tipo": "cuarto",
+      "localidad": "Yuriria",
+      "precio": 2300,
+      "descripcion": "Cuarto independiente con baño propio, internet y entrada aparte. Se aceptan estancias por mes.",
+      "contacto": "4450000000",
+      "latitud": 20.206,
+      "longitud": -101.137
+    },
+    {
+      "id": "prueba-u1",
+      "titulo": "Cuarto en casa familiar",
+      "tipo": "cuarto",
+      "localidad": "Uriangato",
+      "precio": 1999,
+      "descripcion": "Cuarto en casa familiar tranquila, incluye internet y uso de cocina. Cerca de la central.",
+      "contacto": "4450000000",
+      "latitud": 20.144,
+      "longitud": -101.172
+    },
+    {
+      "id": "prueba-u2",
+      "titulo": "Casa amueblada de una planta",
+      "tipo": "casa",
+      "localidad": "Uriangato",
+      "precio": 2500,
+      "descripcion": "Casa de una planta con sala, comedor y una recámara. Servicios incluidos excepto gas.",
+      "contacto": "4450000000",
+      "latitud": 20.14,
+      "longitud": -101.176
+    },
+    {
+      "id": "prueba-u3",
+      "titulo": "Cuarto económico para estudiante o docente",
+      "tipo": "cuarto",
+      "localidad": "Uriangato",
+      "precio": 1500,
+      "descripcion": "Cuarto sencillo con cama individual y closet. Baño compartido con otra persona.",
+      "contacto": "4450000000",
+      "latitud": 20.146,
+      "longitud": -101.17
+    },
+    {
+      "id": "prueba-m1",
+      "titulo": "Cuarto cerca del mercado",
+      "tipo": "cuarto",
+      "localidad": "Moroleón",
+      "precio": 2501,
+      "descripcion": "Cuarto amplio con ventana a la calle, a dos cuadras del mercado y de la parada de combis.",
+      "contacto": "4450000000",
+      "latitud": 20.13,
+      "longitud": -101.19
+    },
+    {
+      "id": "prueba-m2",
+      "titulo": "Cuarto con cochera",
+      "tipo": "cuarto",
+      "localidad": "Moroleón",
+      "precio": 3000,
+      "descripcion": "Cuarto con baño propio y lugar para estacionar un auto. Zona residencial tranquila.",
+      "contacto": "4450000000",
+      "latitud": 20.127,
+      "longitud": -101.194
+    },
+    {
+      "id": "prueba-m3",
+      "titulo": "Casa de dos recámaras",
+      "tipo": "casa",
+      "localidad": "Moroleón",
+      "precio": 2800,
+      "descripcion": "Casa con dos recámaras, cocina y lavadero. Cerca de escuelas primarias y tiendas.",
+      "contacto": "4450000000",
+      "latitud": 20.132,
+      "longitud": -101.188
+    }
+  ]
+}

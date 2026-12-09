@@ -138,10 +138,10 @@ método de verificación, el responsable y el resultado.
 
 | ID | Prioridad | Pruebas CB | Prueba manual (criterio del SRS) | Método | Responsable | ✅/❌ | Piloto |
 |---|---|---|---|---|---|---|---|
-| RF-35 | Alta | — | Al menos 3 opciones por localidad piloto con contacto funcional | PF, IN | Carlos | ✅ | ⬜ |
-| RF-36 | Media | — | Publicar una opción y comprobar que los datos de contacto funcionan | PF | Carlos | ✅ | ⬜ |
-| RF-37 | Media | — | Aplicar cada filtro (localidad, tipo, precio) y comprobar los resultados | PF | Carlos | ✅ | ⬜ |
-| RF-38 | Media | — | Iniciar el contacto desde la ficha y comprobar que se abre el medio | PF | Carlos | ✅ | ⬜ |
+| RF-35 | Alta | CB-HOS-1 a 11 | Al menos 3 opciones por localidad piloto con contacto funcional | PF, IN | Carlos | ✅ | ⬜ |
+| RF-36 | Media | CB-HPV-1 a 12 | Publicar una opción y comprobar que los datos de contacto funcionan | PF | Carlos | ✅ | ⬜ |
+| RF-37 | Media | CB-HOS-1 a 11 | Aplicar cada filtro (localidad, tipo, precio) y comprobar los resultados | PF | Carlos | ✅ | ⬜ |
+| RF-38 | Media | CB-CTO-1 a 2 | Iniciar el contacto desde la ficha y comprobar que se abre el medio | PF | Carlos | ✅ | ⬜ |
 
 ### 4.9 Transporte público — CU-09
 

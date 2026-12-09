@@ -35,10 +35,10 @@ service cloud.firestore {
     // Firestore suma las reglas con OR: sin la exclusión, la genérica las dejaría pasar.
     function tieneBloquePropio(coleccion) {
       // usuarios también, para que nadie se dé rol de admin
-      return coleccion in ['usuarios', 'reportes', 'lugares', 'mensajes', 'avisos'];
+      return coleccion in ['usuarios', 'reportes', 'lugares', 'mensajes', 'avisos', 'hospedajes'];
     }
 
-    // puntos, servicios, alertas, hospedajes, paradas
+    // puntos, servicios, alertas, paradas
     match /{coleccion}/{id} {
       allow read: if !tieneBloquePropio(coleccion) && autenticado();
       allow create: if !tieneBloquePropio(coleccion) && creaASuNombre();
@@ -112,6 +112,32 @@ service cloud.firestore {
                               && get(/databases/$(database)/documents/lugares/$(lugarId)).data.autorId != uid;
         allow delete: if (autenticado() && request.auth.uid == uid) || esAdmin();
       }
+    }
+
+    // RF-35 a RF-38: hospedajes (T-09, T-12). Mismas validaciones que src/lib/hospedaje.ts.
+    // El teléfono es de un tercero: solo se publica con su consentimiento (SRS 2.5).
+    // Solo el autor edita o elimina (o un admin, RF-45) y al editar no puede cambiar autorId (H3).
+    function hospedajeValido() {
+      let d = request.resource.data;
+      return d.keys().hasOnly(['titulo', 'tipo', 'localidad', 'precio', 'descripcion', 'contacto',
+                               'consentimiento', 'latitud', 'longitud', 'autorId', 'fecha'])
+        && d.titulo is string && d.titulo.trim().size() > 0 && d.titulo.size() <= 60
+        && d.tipo in ['cuarto', 'casa']
+        && d.localidad in ['Yuriria', 'Uriangato', 'Moroleón']
+        && d.precio is number && d.precio > 0 && d.precio <= 999999
+        && d.descripcion is string && d.descripcion.trim().size() >= 20 && d.descripcion.size() <= 500
+        && d.contacto is string && d.contacto.matches('^[0-9]{10}$')
+        && d.consentimiento == true
+        && d.latitud is number && d.longitud is number
+        && d.fecha is int;
+    }
+
+    match /hospedajes/{hospedajeId} {
+      allow read: if autenticado();
+      allow create: if creaASuNombre() && hospedajeValido();
+      allow update: if (esAutor() && hospedajeValido() && request.resource.data.autorId == resource.data.autorId)
+                    || esAdmin();
+      allow delete: if esAutor() || esAdmin();
     }
 
     // RF-25: reportes de mensajes. Id = "<idMensaje>_<uid>" → un reporte por persona por mensaje.

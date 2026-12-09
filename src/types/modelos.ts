@@ -129,8 +129,10 @@ export type Hospedaje = Coordenada & {
   localidad: Localidad;
   precio: number; // precio de referencia mensual en MXN
   descripcion: string;
-  contacto: string; // teléfono o WhatsApp
+  contacto: string; // 10 dígitos (llamar y WhatsApp)
+  consentimiento: true; // el arrendador aceptó publicar su teléfono
   autorId: string;
+  fecha: number;
 };
 
 //Colección: "lugares"
