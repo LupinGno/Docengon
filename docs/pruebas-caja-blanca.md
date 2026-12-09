@@ -1405,3 +1405,38 @@ y todos traen `id`; el archivo con errores marca las filas 2 y 3.
 - [ ] Cargar otra vez el mismo archivo → siguen siendo 10, no 20.
 - [ ] `--borrar` → desaparecen de la app.
 
+## 29. Aviso al acercarse a una zona con alerta (RF-33) — `src/lib/cercania.ts`
+
+Responsable: Carlos. Lo usa `src/components/AvisosCercania.tsx`, montado en `src/app/_layout.tsx`.
+Mientras la app está abierta y con sesión, sigue la ubicación (cada 50 m, como el mapa) y las alertas;
+si una alerta de riesgo **alto o medio** queda a **500 m o menos**, muestra una notificación **una sola vez
+por alerta** en la sesión. Tocarla abre el mapa. Usa el permiso de notificaciones que ya pide el chat (RF-24).
+
+### `debeAvisarCercania(alerta, ubicacion, uid, yaAvisadas)` — 5 `if` → **V(G) = 6**
+
+| Caso | Camino | Resultado esperado |
+|---|---|---|
+| CB-CER-1 | Ya se avisó de esa alerta | `false` |
+| CB-CER-2 | La publicó el mismo docente | `false` |
+| CB-CER-3 | Un admin la ocultó (RF-45) | `false` |
+| CB-CER-4 | Riesgo bajo | `false` |
+| CB-CER-5 | A unos 555 m (más de 500 m) | `false` |
+| CB-CER-6 | Riesgo alto o medio a menos de 500 m | `true` |
+
+### Otras funciones
+
+| Caso | Función | Resultado esperado |
+|---|---|---|
+| CB-CER-7 | `alertasPorAvisar` (V(G) = 1) | Solo las que tocan, de la más cercana a la más lejana |
+| CB-CER-8 | `debeAvisarCercania` en el límite | A 500 m exactos sí avisa (`>` y no `>=`) |
+| CB-CER-9 | `avisoDeCercania` (V(G) = 1) | "⚠️ Zona con alerta cerca" · "Crimen organizado · riesgo alto · a N m de ti" |
+| CB-CER-10 | `esAvisoDeCercania` (2 `&&` → V(G) = 3) | Distingue el aviso de cercanía de los del chat, de `null` y de un texto |
+
+### Prueba manual (criterio del SRS: "simular cercanía a una zona con alerta")
+
+- [ ] Con la cuenta **B**, en el mapa, mantener presionado un punto a **200–400 m** de donde está el celular de **A** → "Reportar alerta aquí" → riesgo **alto** → publicar.
+- [ ] En el celular de **A**, con la app abierta: llega "⚠️ Zona con alerta cerca" con la distancia.
+- [ ] Tocar la notificación → se abre el mapa con la zona.
+- [ ] Publicar otra alerta de riesgo **bajo** cerca → **no** llega aviso.
+- [ ] Publicar una alerta de riesgo alto a más de 1 km → **no** llega aviso.
+- [ ] La alerta que publica **A** cerca de sí mismo → **no** le avisa a A.
