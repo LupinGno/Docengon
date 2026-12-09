@@ -1,7 +1,6 @@
 // Formulario para registrar una alerta
 import { useState } from 'react';
 import { ActivityIndicator, Pressable, Text, TextInput, View } from 'react-native';
-import * as Location from 'expo-location';
 import { crear } from '../services/db';
 import { useAuth } from '../context/AuthContext';
 import {
@@ -16,27 +15,20 @@ import {
   type BorradorAlerta,
   type DatosAlerta,
 } from '../lib/alertas';
-import type { Coordenada, Localidad, NivelRiesgo, TipoAlerta } from '../types/modelos';
+import type { Coordenada, NivelRiesgo, TipoAlerta } from '../types/modelos';
 import { colorNivel, estilos } from '../constants/tema';
+import SelectorUbicacion from './SelectorUbicacion';
 
 type Props = {
   alTerminar: () => void;
+  /** Lugar del mapa ("Reportar alerta aquí"); null desde la pestaña */
+  ubicacionInicial?: Coordenada | null;
+  /** Avisa cuando el dedo está en el minimapa (Android) */
+  onTocandoMapa?: (tocando: boolean) => void;
 };
 
 const TIPOS = Object.keys(NOMBRE_TIPO) as TipoAlerta[];
 const NIVELES = Object.keys(NOMBRE_NIVEL) as NivelRiesgo[];
-
-/** Ubicación del celular o centro de la localidad */
-async function obtenerCoordenada(localidad: Localidad): Promise<Coordenada> {
-  try {
-    const { status } = await Location.requestForegroundPermissionsAsync();
-    if (status !== 'granted') return CENTRO_LOCALIDAD[localidad];
-    const pos = await Location.getCurrentPositionAsync({});
-    return { latitud: pos.coords.latitude, longitud: pos.coords.longitude };
-  } catch {
-    return CENTRO_LOCALIDAD[localidad];
-  }
-}
 
 /** Chips de opciones */
 function Opciones<T extends string>(props: {
@@ -73,9 +65,12 @@ function Opciones<T extends string>(props: {
   );
 }
 
-export default function FormularioAlerta({ alTerminar }: Props) {
+export default function FormularioAlerta({ alTerminar, ubicacionInicial = null, onTocandoMapa }: Props) {
   const { usuario } = useAuth();
   const [borrador, setBorrador] = useState<BorradorAlerta>(borradorVacio);
+  // La ubicación se marca en el minimapa
+  // donde ocurrió, no donde está quien reporta
+  const [ubicacion, setUbicacion] = useState<Coordenada | null>(ubicacionInicial);
   const [error, setError] = useState('');
   const [guardando, setGuardando] = useState(false);
 
@@ -95,9 +90,11 @@ export default function FormularioAlerta({ alTerminar }: Props) {
     setGuardando(true);
     setError('');
     try {
-      const coordenada = await obtenerCoordenada(datos.localidad);
+      // Sin ubicación: centro de la localidad
+      const coordenada = ubicacion ?? CENTRO_LOCALIDAD[datos.localidad];
       await crear('alertas', armarAlerta(datos, coordenada, usuario.uid, Date.now()));
       setBorrador(borradorVacio);
+      setUbicacion(null);
       alTerminar();
     } catch {
       setError('No se pudo guardar la alerta. Revisa tu conexión e intenta de nuevo.');
@@ -147,9 +144,11 @@ export default function FormularioAlerta({ alTerminar }: Props) {
         {borrador.descripcion.length}/{MAX_DESCRIPCION}
       </Text>
 
-      <Text style={{ marginBottom: 12 }}>
-        Ubicación: se usa la de tu celular. Si no das permiso, se usa el centro de la localidad.
+      <Text style={estilos.subtitulo}>¿Dónde ocurrió? (opcional)</Text>
+      <Text style={{ marginBottom: 8 }}>
+        Toca el mapa para marcar el lugar. Si no lo marcas, se usa el centro de la localidad que elegiste.
       </Text>
+      <SelectorUbicacion valor={ubicacion} onCambiar={setUbicacion} onTocando={onTocandoMapa} />
 
       {error ? <Text style={estilos.error}>{error}</Text> : null}
 

@@ -75,7 +75,7 @@ describe('acciones del mapa', () => {
     alMantenerPresionado({ latitude: 20.2, longitude: -101.1 });
     expect(botones().map((b) => b.text)).toEqual([
       'Agregar punto',
-      'Reportar alerta',
+      'Reportar alerta aquí',
       'Registrar parada aquí',
       'Cancelar',
     ]);
@@ -95,11 +95,11 @@ describe('acciones del mapa', () => {
     expect(router.push).toHaveBeenCalledWith({ pathname: '/punto/nuevo', params: { lat: '20.2', lon: '-101.1' } });
   });
 
-  test('CB-ACC-3 "Reportar alerta" abre la pestaña de Alertas, donde está el formulario', () => {
+  test('CB-ACC-3 "Reportar alerta aquí" abre la pestaña de Alertas con ese lugar marcado', () => {
     jest.spyOn(Alert, 'alert');
     alMantenerPresionado({ latitude: 20.2, longitude: -101.1 });
     botones()[1].onPress?.();
-    expect(router.push).toHaveBeenCalledWith('/alertas');
+    expect(router.push).toHaveBeenCalledWith({ pathname: '/alertas', params: { lat: '20.2', lon: '-101.1' } });
   });
 
   test('CB-ACC-4 abrir una zona de punto lleva a su ficha', () => {

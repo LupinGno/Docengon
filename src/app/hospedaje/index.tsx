@@ -14,6 +14,7 @@ import {
   precioDeTexto,
   TIPOS_HOSPEDAJE,
 } from '../../lib/hospedaje';
+import { soloVisibles } from '../../lib/moderacion';
 
 /** Chips; tocar el activo lo quita */
 function Chips(props: { opciones: string[]; etiqueta: (o: string) => string; valor: string; onElegir: (o: string) => void }) {
@@ -55,7 +56,7 @@ export default function Hospedajes() {
   const [maximo, setMaximo] = useState('');
 
   // Más barato primero
-  useEffect(() => escuchar<Hospedaje>('hospedajes', (l) => setHospedajes(l.sort((a, b) => a.precio - b.precio))), []);
+  useEffect(() => escuchar<Hospedaje>('hospedajes', (l) => setHospedajes(soloVisibles(l).sort((a, b) => a.precio - b.precio))), []);
 
   const lista = useMemo(
     () =>

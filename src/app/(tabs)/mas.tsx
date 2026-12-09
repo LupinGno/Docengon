@@ -5,6 +5,7 @@ import { cerrarSesion } from '../../services/auth';
 import { useAuth } from '../../context/AuthContext';
 import { FLAGS, type Flag } from '../../constants/flags';
 import { opcionesVisibles } from '../../lib/flags';
+import { puedeModerar } from '../../lib/moderacion';
 import { colores, estilos } from '../../constants/tema';
 
 const OPCIONES: { titulo: string; ruta: Href; flag?: Flag }[] = [
@@ -15,7 +16,7 @@ const OPCIONES: { titulo: string; ruta: Href; flag?: Flag }[] = [
 ];
 
 export default function Mas() {
-  const { usuario } = useAuth();
+  const { usuario, perfil } = useAuth();
 
   return (
     <View style={estilos.contenedor}>
@@ -26,6 +27,13 @@ export default function Mas() {
           <Text style={{ fontSize: 16 }}>{o.titulo}</Text>
         </Pressable>
       ))}
+
+      {/* Solo admins */}
+      {puedeModerar(perfil?.rol) ? (
+        <Pressable style={estilos.tarjeta} onPress={() => router.push('/admin')}>
+          <Text style={{ fontSize: 16 }}>Administración</Text>
+        </Pressable>
+      ) : null}
 
       <Pressable onPress={cerrarSesion}>
         <Text style={[estilos.enlace, { color: colores.error }]}>Cerrar sesión</Text>
