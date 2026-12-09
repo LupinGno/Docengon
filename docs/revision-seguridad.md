@@ -46,7 +46,7 @@ sección 3 confirman cada hallazgo en la consola y en el teléfono.
 | H8 | Baja | Al eliminar una cuenta, `autorNombre` conserva el nombre real (el SRS pide "Docente anónimo"). Las valoraciones de un lugar eliminado quedan huérfanas. El respaldo diario requiere el plan Blaze | SRS 6.2 | S11 | Pendiente (E) | Carlos · Alexis |
 | H9 | Baja | `reportes`: la regla `get` con `resource == null` deja saber si un reporte **no** existe | RNF-05 | S8 | Aceptado (T-07) | Alexis |
 | H10 | Info | La API key de Firebase es pública por diseño (`EXPO_PUBLIC_*` se incluye en la app); lo que protege los datos son las reglas | RNF-01 | S1 | Recomendación | Equipo |
-| H11 | **Alta** | La regla genérica `match /{coleccion}/{id}` también se aplicaba a `usuarios`. Como Firestore junta las reglas con OR, un docente podía crear su perfil con `{ rol: "admin", autorId: <su uid> }` y la genérica lo dejaba pasar aunque el bloque de `usuarios` lo negara | RF-43, RNF-03 | S5 | **Corregido (T-00)**: `usuarios` se agregó a `tieneBloquePropio` | José |
+| H11 | **Alta** | La regla genérica `match /{coleccion}/{id}` también se aplicaba a `usuarios`. Como Firestore junta las reglas con OR, un docente podía crear su perfil con `{ rol: "admin", autorId: <su uid> }` y la genérica lo dejaba pasar aunque el bloque de `usuarios` lo negara | RF-43, RNF-03 | S5 | **Corregido (T-00)**: `usuarios` se agregó a `tieneBloquePropio`. Verificado en Firebase el 27/11 (casos 21 a 23) | José |
 
 ---
 
@@ -285,7 +285,16 @@ a partir del texto escrito. Se espera ✅ en todos.
 | 18 | UID_B | update | `/avisos/UID_A` | `{"pushToken": "ExponentPushToken[x]"}` | Denegado (A) | ⬜ |
 | 19 | UID_B | update | `/puntos/ID_PUNTO_B` | `{"autorId": "UID_A", ...}` | Denegado tras aplicar C · **hoy permitido** | ⬜ |
 | 20 | UID_B | list | `/alertas/ID_ALERTA_A/votos` | — | Denegado según RN-04 · **hoy permitido** (H2) | ⬜ |
-| 21 | UID_A | create | `/usuarios/UID_A` | `{"rol": "admin", "autorId": "UID_A"}` | Denegado (corregido en T-00, H11) | ⬜ |
+| 21 | UID_A | create | `/usuarios/UID_A` | `{"rol": "admin", "autorId": "UID_A"}` | Denegado (corregido en T-00, H11) | Denegado (27/11, ver nota) |
+| 22 | UID_B | update | `/paradas/<de A>` | solo `horarios`, `actualizadoPor` y `actualizado` | Permitido (RF-42) | Permitido (27/11, ver nota) |
+| 23 | UID_B | update | `/paradas/<de A>` | `{"nombre": "otro"}` | Denegado | Denegado (27/11, ver nota) |
+
+**Nota sobre los casos 21 a 23 (27/11/2026):** la consola de Firebase del proyecto ya no trae el
+Área de pruebas de reglas ("Desarrollar y realizar pruebas" solo abre el Emulator Suite). Por eso
+estos casos se probaron contra el Firebase real con un script de Node que crea cuentas de prueba,
+intenta cada operación y luego borra todo. Con las reglas viejas publicadas, el caso 21 salió
+**Permitido** (el hueco H11); después de publicar el `firestore.rules` de main salió **Denegado**.
+Capturas en `docs/evidencias/H11_antes.png`, `H11_despues.png` y `RF-42_reglas_paradas.png`.
 
 Por cada resultado distinto del esperado, abrir un issue
 `[T-28][S#][caso #] descripción` y anotarlo en la sección 6.
