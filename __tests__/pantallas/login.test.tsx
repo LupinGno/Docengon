@@ -1,4 +1,5 @@
 // Caja blanca
+import { Linking } from 'react-native';
 import { render, screen, userEvent } from '@testing-library/react-native';
 import Login from '../../src/app/(auth)/login';
 import { iniciarSesion } from '../../src/services/auth';
@@ -101,4 +102,18 @@ test('CB-LOG-8 error sin código: muestra mensaje genérico', async () => {
   await escribir('docente@ugto.mx', 'secreta123');
   await entrar();
   expect(await screen.findByText(/Ocurrió un error/)).toBeTruthy();
+});
+
+test('CB-LOG-10 al bloquearse aparece "Contactar a soporte" y abre el correo (RF-06)', async () => {
+  iniciarSesionMock.mockRejectedValue({ code: 'auth/invalid-credential' });
+  const { usuario, escribir, entrar } = await preparar();
+  await escribir('docente@ugto.mx', 'incorrecta');
+  expect(screen.queryByText('Contactar a soporte')).toBeNull();
+
+  for (let i = 0; i < 3; i++) await entrar();
+  await screen.findByText(/Cuenta bloqueada/);
+
+  const abrir = jest.spyOn(Linking, 'openURL').mockResolvedValue(undefined);
+  await usuario.press(screen.getByText('Contactar a soporte'));
+  expect(abrir).toHaveBeenCalledWith(expect.stringContaining('docente%40ugto.mx'));
 });

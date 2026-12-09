@@ -91,6 +91,7 @@ con cobertura de condiciones múltiples = 3 casos.
 | CB-LOG-7 | Un inicio exitoso reinicia el contador |
 | CB-LOG-8 | Error sin código: mensaje genérico |
 | CB-LOG-9 | Mientras Firebase responde: indicador en lugar de "Entrar" |
+| CB-LOG-10 | Al bloquearse aparece **Contactar a soporte** y abre el correo con el del docente (RF-06, T-15) |
 
 ## 7. Alertas (RF-30) — `src/lib/alertas.ts`
 
@@ -1256,3 +1257,46 @@ arrendador (restricción 2.5 del SRS sobre datos de terceros), así se prueba ig
 - [ ] **RF-36:** publicar un hospedaje con el teléfono de un compañero; sin marcar la casilla de consentimiento no deja publicar.
 - [ ] **RF-38:** en la ficha, **Llamar** abre el marcador y **WhatsApp** abre el chat con ese número.
 - [ ] Editar y eliminar: solo quien lo publicó (o un admin) ve los botones.
+
+## 26. Perfil, cuenta y contraseña (RF-01, RF-02, RF-06, RF-07, RF-09) — `src/lib/perfil.ts`
+
+Responsable: Carlos (T-15).
+
+### `validarPerfil(perfil)` — 3 `if` → **V(G) = 4**
+
+| Caso | Camino | Resultado esperado |
+|---|---|---|
+| CB-PER-1 | Nombre vacío (solo espacios) | "Escribe tu nombre de referencia." |
+| CB-PER-2 | Sin institución | "Escribe tu institución." |
+| CB-PER-3 | Sin niveles | "Elige al menos un nivel." |
+| CB-PER-4 | Todo válido | `null` |
+
+### `normalizarAreas`, `enlaceSoporte` — **V(G) = 1** · `alternarNivel` — 1 decisión → **V(G) = 2**
+
+| Caso | Entrada | Resultado esperado |
+|---|---|---|
+| CB-PER-5 | `'Matemáticas, , Física,Matemáticas'` y `''` | `['Matemáticas', 'Física']` y `[]` |
+| CB-PER-6 | `enlaceSoporte('a b@x.mx')` | `mailto:` que contiene `a%20b%40x.mx` y `Cuenta%20bloqueada` |
+| CB-PER-7 | Nivel que no está / que ya está | Lo agrega / lo quita |
+
+### Pantallas (pruebas de componente)
+
+| Caso | Pantalla | Camino | Resultado esperado |
+|---|---|---|---|
+| CB-REC-1 | Recuperar contraseña | Correo inválido | "Escribe un correo válido."; no llama al servicio |
+| CB-REC-2 | Recuperar contraseña | El servicio responde `auth/user-not-found` | El **mismo** mensaje neutro (no revela si existe la cuenta) |
+| CB-REC-3 | Recuperar contraseña | La cuenta existe | Llama al servicio y muestra el mismo mensaje |
+| CB-CTA-1 | Eliminar mi cuenta | Elegir Cancelar en el aviso | No pide contraseña ni elimina |
+| CB-CTA-2 | Eliminar mi cuenta | Elegir Eliminar y escribir la contraseña | Llama a `eliminarCuenta` con esa contraseña |
+| CB-CTA-3 | Eliminar mi cuenta | Confirmar sin contraseña | Pide la contraseña; no elimina |
+| CB-CTA-4 | Eliminar mi cuenta | Contraseña incorrecta | "Correo o contraseña incorrectos." |
+| CB-LOG-10 | Inicio de sesión | Tres fallos | Aparece **Contactar a soporte** (ver sección 6) |
+
+### Pruebas manuales (criterios del SRS)
+
+- [ ] **RF-01:** llenar el perfil → cerrar sesión → iniciar sesión → los datos siguen.
+- [ ] **RF-02:** cambiar el nombre → los mensajes y lugares anteriores siguen con su contenido y su `autorId` (revisar en Firestore).
+- [ ] **RF-07:** "¿Olvidaste tu contraseña?" con un correo real → llega el correo (revisar spam) → cambiarla → entrar con la nueva.
+- [ ] **RF-08:** Más → Cerrar sesión → la app regresa al inicio de sesión y no deja entrar a las pestañas.
+- [ ] **RF-09:** crear una cuenta de prueba → eliminarla → ya no puede iniciar sesión y su documento en `usuarios` no existe.
+- [ ] **RF-06:** bloquear la cuenta con 3 intentos → **Contactar a soporte** abre el correo con asunto y cuerpo.
