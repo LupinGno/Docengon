@@ -161,6 +161,10 @@ export type Parada = Coordenada & {
   nombre: string;
   localidad: Localidad;
   rutas: string[];
-  horarios: string[]; // ej. ["07:00", "07:30"]
+  horarios: string[]; // "HH:MM"
+  destino?: string; // ej. "Moroleón centro"
+  duracionMin?: number; // minutos hasta el destino
+  actualizadoPor?: string; // quién actualizó
+  actualizado?: number; // fecha de actualización
   autorId: string;
 };

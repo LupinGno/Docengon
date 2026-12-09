@@ -72,7 +72,7 @@ método de verificación, el responsable y el resultado.
 | RF-01 | Media | — | Crear un perfil, cerrar sesión y comprobar que la información se conserva | PF | Carlos | ✅ | ⬜ |
 | RF-02 | Media | — | Cambiar una preferencia y verificar que las contribuciones anteriores conservan contenido y autoría | PF | Carlos | ✅ | ⬜ |
 | RF-03 | Baja | — | Cambiar el idioma y comprobar que las etiquetas se actualizan sin reiniciar los datos | PF | Por asignar | N/A | N/A |
-| RF-04 | Media | — | Configurar las categorías visibles y comprobar que el mapa las respeta en la siguiente sesión | PF | Carlos | ⬜ | ⬜ |
+| RF-04 | Media | CB-MAP-1 a 4, CB-PRF-1 a 4 | Configurar las categorías visibles y comprobar que el mapa las respeta en la siguiente sesión | PF | José (T-05) | ⬜ | ⬜ |
 
 ### 4.2 Registro, autenticación y cuenta — CU-01
 
@@ -92,17 +92,17 @@ método de verificación, el responsable y el resultado.
 | RF-11 | Alta | — | Verificar que se muestran las tres categorías: interés, riesgo y referencia | PF | José | ⬜ | ⬜ |
 | RF-12 | Media | CB-CON-1 a 5, CB-FPT-1 a 6 | Seleccionar un punto y comprobar que muestra su ficha de detalle | PF | José | ⬜ | ⬜ |
 | RF-13 | Media | CB-PTO-1 a 18, CB-FRM-1 a 6, CB-NVP-1 a 2, CB-EDP-1 a 7, CB-FPT-7 a 9 | Registrar un punto nuevo y verificar que aparece en el mapa de otro usuario | PF | José | ⬜ | ⬜ |
-| RF-14 | Media | CB-GEO-1 a 10 | Aplicar cada filtro y comprobar que los puntos visibles corresponden | PF | José | ⬜ | ⬜ |
+| RF-14 | Media | CB-GEO-1 a 10, CB-MAP-5 a 16, CB-FMA-1 a 4 | Aplicar cada filtro y comprobar que los puntos visibles corresponden | PF | José | ⬜ | ⬜ |
 | RF-15 | Media | — | Conceder el permiso y ver la posición; negarlo y ver el mensaje informativo | PF | José | ⬜ | ⬜ |
 
 ### 4.4 Servicios cercanos — CU-04
 
 | ID | Prioridad | Pruebas CB | Prueba manual (criterio del SRS) | Método | Responsable | ✅/❌ | Piloto |
 |---|---|---|---|---|---|---|---|
-| RF-16 | Alta | — | El 100 % de los establecimientos de la BD de prueba aparecen geolocalizados | PF, IN | José | ⬜ | ⬜ |
-| RF-17 | Alta | CB-GEO-1 a 10 | Buscar una categoría y verificar que solo se listan resultados de ella | PF | José | ⬜ | ⬜ |
-| RF-18 | Media | — | Abrir la ficha de un servicio y comprobar los campos mostrados | PF | José | ⬜ | ⬜ |
-| RF-19 | Media | CB-GEO-1 a 10 | Ordenar por cercanía y verificar el orden de la lista | PF | José | ⬜ | ⬜ |
+| RF-16 | Alta | CB-GEO2-1 a 3, CB-FSV-1 | El 100 % de los establecimientos de la BD de prueba aparecen geolocalizados | PF, IN | José | ⬜ | ⬜ |
+| RF-17 | Alta | CB-GEO-1 a 10, CB-LSV-1 a 4, CB-LST-2 | Buscar una categoría y verificar que solo se listan resultados de ella | PF | José | ⬜ | ⬜ |
+| RF-18 | Media | CB-SRV-1 a 12, CB-FSV-1 a 5 | Abrir la ficha de un servicio y comprobar los campos mostrados | PF | José | ⬜ | ⬜ |
+| RF-19 | Media | CB-GEO-1 a 10, CB-LSV-3, CB-LST-4 | Ordenar por cercanía y verificar el orden de la lista | PF | José | ⬜ | ⬜ |
 
 ### 4.5 Chat comunitario — CU-05
 
@@ -129,8 +129,8 @@ método de verificación, el responsable y el resultado.
 | ID | Prioridad | Pruebas CB | Prueba manual (criterio del SRS) | Método | Responsable | ✅/❌ | Piloto |
 |---|---|---|---|---|---|---|---|
 | RF-30 | Alta | — | Registrar una alerta con descripción y comprobar su publicación en la zona | PF | Carlos | ⬜ | ⬜ |
-| RF-31 | Alta | — | Toda zona marcada como riesgo despliega su alerta | PF, DE | Carlos, José | ⬜ | ⬜ |
-| RF-32 | Media | — | Registrar alertas de distinto nivel y comprobar la clasificación mostrada | PF | Carlos | ⬜ | ⬜ |
+| RF-31 | Alta | CB-ZON-1 a 8, CB-CRI-1 a 3 | Toda zona marcada como riesgo despliega su alerta | PF, DE | Carlos, José | ⬜ | ⬜ |
+| RF-32 | Media | CB-ZON-5, CB-CRI-1, CB-LEY-1 | Registrar alertas de distinto nivel y comprobar la clasificación mostrada | PF | Carlos | ⬜ | ⬜ |
 | RF-33 | Media | — | Simular cercanía a una zona con alerta y comprobar la notificación | PF | Carlos | ⬜ | ⬜ |
 | RF-34 | Media | — | Confirmar una alerta existente y comprobar que su estado se actualiza | PF | Carlos | ⬜ | ⬜ |
 
@@ -147,10 +147,10 @@ método de verificación, el responsable y el resultado.
 
 | ID | Prioridad | Pruebas CB | Prueba manual (criterio del SRS) | Método | Responsable | ✅/❌ | Piloto |
 |---|---|---|---|---|---|---|---|
-| RF-39 | Alta | — | Las paradas registradas aparecen geolocalizadas en el mapa | PF | José | ⬜ | ⬜ |
-| RF-40 | Alta | — | Consultar una zona sin transporte y comprobar la alerta de medio alternativo | PF, DE | José | ⬜ | ⬜ |
-| RF-41 | Media | — | Abrir la ficha de una parada y comprobar el horario | PF | José | ⬜ | ⬜ |
-| RF-42 | Media | — | Actualizar un horario y comprobar su publicación en la ficha | PF | José | ⬜ | ⬜ |
+| RF-39 | Alta | CB-TRA-14, CB-CPA-1 | Las paradas registradas aparecen geolocalizadas en el mapa | PF | José | ⬜ | ⬜ |
+| RF-40 | Alta | CB-COB-1 a 4, CB-ZEL-1 a 3, CB-PTR-1 a 5 | Consultar una zona sin transporte y comprobar la alerta de medio alternativo | PF, DE | José | ⬜ | ⬜ |
+| RF-41 | Media | CB-TRA-1 a 13, CB-FPA-1 a 5 | Abrir la ficha de una parada y comprobar el horario | PF | José | ⬜ | ⬜ |
+| RF-42 | Media | CB-HOR-1 a 5, CB-DUR-1 a 4, CB-VHO-1 a 4, CB-VPA-1 a 5, CB-ARM-1 a 4, CB-NPA-1 a 5, CB-AHO-1 a 6, CB-FPA-6 a 7, CB-ACC-6 | Actualizar un horario y comprobar su publicación en la ficha | PF | José | ⬜ | ⬜ |
 
 ### 4.10 Administración y moderación — CU-10
 
@@ -261,4 +261,13 @@ método de verificación, el responsable y el resultado.
 | CB-FRM | 1 a 6 | `__tests__/pantallas/formulario-punto.test.tsx` | RF-13 |
 | CB-NVP | 1 a 2 | `__tests__/pantallas/nuevo-punto.test.tsx` | RF-13 |
 | CB-EDP | 1 a 7 | `__tests__/pantallas/editar-punto.test.tsx` | RF-13 |
+| CB-MAP | 1 a 16 | `__tests__/lib/mapa.test.ts` | RF-04, RF-14 |
+| CB-PRF / CB-FMA | 1 a 4 / 1 a 4 | `__tests__/pantallas/filtros-mapa.test.tsx` | RF-04, RF-14 |
+| CB-SRV / CB-GEO2 / CB-LSV | 1 a 12 / 1 a 3 / 1 a 4 | `__tests__/lib/servicios.test.ts` | RF-16 a RF-19 |
+| CB-FSV / CB-LST | 1 a 5 / 1 a 5 | `__tests__/pantallas/servicios.test.tsx` | RF-16 a RF-19 |
+| CB-ZON | 1 a 8 | `__tests__/lib/zonas.test.ts` | RF-31, RF-32 |
+| CB-CRI / CB-LEY / CB-ACC | 1 a 3 / 1 / 1 a 6 | `__tests__/pantallas/capa-riesgo.test.tsx` | RF-31, RF-32, RF-42 |
+| CB-TRA / CB-COB / CB-ZEL / CB-HOR / CB-DUR / CB-VHO / CB-VPA / CB-ARM | varios | `__tests__/lib/transporte.test.ts` | RF-39 a RF-42 |
+| CB-FPA / CB-CPA | 1 a 7 / 1 | `__tests__/pantallas/parada.test.tsx` | RF-39, RF-41, RF-42 |
+| CB-PTR / CB-NPA / CB-AHO | 1 a 5 / 1 a 5 / 1 a 6 | `__tests__/pantallas/transporte.test.tsx` | RF-40, RF-42 |
 | DAT | 1 a 4 (validación de datos, no caja blanca) | `__tests__/datos/lugares-piloto.test.ts` | RF-26, RF-27, A-8 ([`datos-piloto.md`](datos-piloto.md)) |
