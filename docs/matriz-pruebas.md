@@ -157,7 +157,7 @@ método de verificación, el responsable y el resultado.
 | ID | Prioridad | Pruebas CB | Prueba manual (criterio del SRS) | Método | Responsable | ✅/❌ | Piloto |
 |---|---|---|---|---|---|---|---|
 | RF-43 | Media | CB-ROL-1 a 3, CB-MOD-4 | Cambiar el rol de un usuario de prueba y comprobar los permisos resultantes | PF, PS | Por asignar | ✅ | N/A |
-| RF-44 | Media | — | Cargar un lote de servicios y comprobar su disponibilidad en la app | PF | Por asignar | ✅ | N/A |
+| RF-44 | Media | CB-LOT-1 a 8, CB-SRL-1 a 6 | Cargar un lote de servicios y comprobar su disponibilidad en la app | PF | Carlos (T-22) | ✅ | N/A |
 | RF-45 | Media | CB-MOD-1 a 6 | Ocultar un contenido reportado (p. ej. desde `reportes`) y comprobar que deja de verse | PF, PS | Por asignar | ✅ | N/A |
 
 ---

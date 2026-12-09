@@ -1,0 +1,92 @@
+[
+  {
+    "id": "lote-s01",
+    "nombre": "Farmacia Guadalajara Yuriria",
+    "tipo": "farmacia",
+    "latitud": 20.2105,
+    "longitud": -101.132,
+    "direccion": "Calle Morelos, centro",
+    "horario": "8:00 a 22:00",
+    "telefono": "4450000101"
+  },
+  {
+    "id": "lote-s02",
+    "nombre": "Farmacia del Ahorro Yuriria",
+    "tipo": "farmacia",
+    "latitud": 20.2088,
+    "longitud": -101.1345,
+    "direccion": "Av. Juárez",
+    "horario": "8:00 a 21:00"
+  },
+  {
+    "id": "lote-s03",
+    "nombre": "Papelería La Escuela",
+    "tipo": "papeleria",
+    "latitud": 20.212,
+    "longitud": -101.1305,
+    "direccion": "Calle Hidalgo",
+    "horario": "9:00 a 20:00",
+    "telefono": "4450000103"
+  },
+  {
+    "id": "lote-s04",
+    "nombre": "Abarrotes y Super El Lago",
+    "tipo": "supermercado",
+    "latitud": 20.214,
+    "longitud": -101.129,
+    "horario": "7:00 a 22:00"
+  },
+  {
+    "id": "lote-s05",
+    "nombre": "Farmacia San Pablo Uriangato",
+    "tipo": "farmacia",
+    "latitud": 20.143,
+    "longitud": -101.1725,
+    "direccion": "Centro de Uriangato",
+    "horario": "0:00 a 0:00"
+  },
+  {
+    "id": "lote-s06",
+    "nombre": "Papelería y Copias El Lápiz",
+    "tipo": "papeleria",
+    "latitud": 20.1418,
+    "longitud": -101.174,
+    "horario": "9:00 a 19:00",
+    "telefono": "4450000106"
+  },
+  {
+    "id": "lote-s07",
+    "nombre": "Super Uriangato",
+    "tipo": "supermercado",
+    "latitud": 20.1445,
+    "longitud": -101.171,
+    "direccion": "Blvd. Leovino Zavala",
+    "horario": "8:00 a 22:00"
+  },
+  {
+    "id": "lote-s08",
+    "nombre": "Farmacia Moroleón Centro",
+    "tipo": "farmacia",
+    "latitud": 20.1295,
+    "longitud": -101.1915,
+    "direccion": "Jardín principal",
+    "horario": "8:00 a 23:00",
+    "telefono": "4450000108"
+  },
+  {
+    "id": "lote-s09",
+    "nombre": "Papelería Moroleón",
+    "tipo": "papeleria",
+    "latitud": 20.131,
+    "longitud": -101.1895,
+    "horario": "9:00 a 20:00"
+  },
+  {
+    "id": "lote-s10",
+    "nombre": "Mini super La Esquina",
+    "tipo": "supermercado",
+    "latitud": 20.128,
+    "longitud": -101.193,
+    "horario": "7:00 a 23:00"
+  }
+]

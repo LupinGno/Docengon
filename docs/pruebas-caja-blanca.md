@@ -1360,3 +1360,48 @@ listas ya respetan `oculto: true` por si un admin oculta algo desde la consola.
 - [ ] **RF-43:** Carlos no ve el botón para cambiar su propio rol.
 - [ ] B (docente) no ve **Administración** en el menú.
 
+## 28. Carga de datos por lote (RF-44) — `src/lib/lote.ts`
+
+Responsable: Carlos (T-22). La usa `scripts/cargar-lote.mjs`. Guía de uso: [`carga-por-lote.md`](carga-por-lote.md).
+
+### `validarLote(filas, validar)` — función interna con 1 `if` → **V(G) = 2** · `operacionDeFila` — **V(G) = 2**
+
+| Caso | Entrada | Resultado esperado |
+|---|---|---|
+| CB-LOT-1 | Lista vacía | Sin válidas ni errores |
+| CB-LOT-2 | 3 filas válidas | 3 válidas, 0 errores |
+| CB-LOT-3 | La fila 2 es inválida | Error con `fila: 2` (numeradas desde 1) |
+| CB-LOT-4 | Fila con `id` | `'actualizar'` |
+| CB-LOT-5 | Fila sin `id` | `'crear'` |
+
+### `validarServicio(fila)` — 5 `if` + 4 operadores `\|\|` / `&&` → **V(G) = 10**
+
+Está justo en el límite de 10: si hace falta otra condición, hay que dividirla.
+
+| Caso | Camino | Resultado esperado |
+|---|---|---|
+| CB-SRL-1 | Nombre vacío o que no es texto | "Falta el nombre." |
+| CB-SRL-2 | Tipo que no existe | "Tipo inválido. Usa: ..." |
+| CB-SRL-3 | Latitud que no es número / longitud que falta | "Faltan latitud y longitud (números)." |
+| CB-SRL-4 | Horario `"9 a 21"` | Error de formato de horario |
+| CB-SRL-5 | Teléfono de 9 dígitos | "El teléfono debe tener 10 dígitos." |
+| CB-SRL-6 | Válido, con y sin los campos opcionales | `null` |
+
+### Armar lo que se guarda
+
+| Caso | Función | Resultado esperado |
+|---|---|---|
+| CB-LOT-6 | `armarServicio` | Sin `id` ni campos vacíos (Firestore no acepta `undefined`), teléfono solo con dígitos, con `autorId` |
+| CB-LOT-7 | `validarFilaHospedaje` | Sin `consentimiento: true` no pasa |
+| CB-LOT-8 | `armarFilaHospedaje` | Con coordenadas las usa; sin ellas, centro de la localidad; agrega `autorId` y `fecha` |
+
+Además, `__tests__/datos/lote.test.ts` revisa los archivos de ejemplo: los 10 servicios de prueba son válidos
+y todos traen `id`; el archivo con errores marca las filas 2 y 3.
+
+### Pruebas manuales (criterio del SRS)
+
+- [ ] `npm run cargar -- servicios datos/servicios-con-errores.json` → no se sube nada y se ven "Fila 2" y "Fila 3".
+- [ ] `npm run cargar -- servicios datos/servicios-prueba.json` → los 10 aparecen en la pestaña **Servicios** de la app.
+- [ ] Cargar otra vez el mismo archivo → siguen siendo 10, no 20.
+- [ ] `--borrar` → desaparecen de la app.
+
