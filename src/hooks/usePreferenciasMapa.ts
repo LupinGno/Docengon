@@ -12,10 +12,11 @@ export function usePreferenciasMapa() {
   const prefs = preferenciasConDefecto({ ...guardadas, ...local });
 
   function cambiar(cambios: Partial<PreferenciasMapa>) {
-    const nuevas = { ...prefs, ...cambios };
-    setLocal(nuevas);
-    if (!usuario) return;
-    actualizar('usuarios', usuario.uid, { preferencias: nuevas }).catch((e) =>
+    // Solo lo que cambió
+    setLocal((antes) => ({ ...antes, ...cambios }));
+    // Sin sesión o sin perfil no se guarda
+    if (!usuario || !perfil) return;
+    actualizar('usuarios', usuario.uid, { preferencias: { ...prefs, ...cambios } }).catch((e) =>
       console.warn('[preferencias del mapa]', e.message),
     );
   }

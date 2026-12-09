@@ -10,7 +10,8 @@ export function alMantenerPresionado({ latitude, longitude }: Coordenadas) {
   const params = { lat: String(latitude), lon: String(longitude) };
   Alert.alert('¿Qué quieres agregar aquí?', undefined, [
     { text: 'Agregar punto', onPress: () => router.push({ pathname: '/punto/nuevo', params }) },
-    { text: 'Reportar alerta aquí', onPress: () => router.push({ pathname: '/alerta/nueva', params }) },
+    // El formulario está en la pestaña Alertas
+    { text: 'Reportar alerta', onPress: () => router.push('/alertas') },
     { text: 'Registrar parada aquí', onPress: () => router.push({ pathname: '/parada/nueva', params }) },
     { text: 'Cancelar', style: 'cancel' },
   ]);
